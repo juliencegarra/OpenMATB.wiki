@@ -31,6 +31,16 @@ For the record, we recommend to use a free audio recording software like [Audaci
 
 ![OpenMATB : record new audio files with Audacity](https://raw.githubusercontent.com/juliencegarra/OpenMATB/master/audacity.png)
 
+For the ease of further processing (see below), please note the recording sequence or follow the default sequence if possible, so we can process the record correctly, even if we do not understand the language.
+
+The default recording sequence is the following (adapt it to your idiom !) : 
+(each comma is a silence)
+
+"Turn your, radio to frequency, com 1, com 2, nav 1, nav 2, point, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, r, s, t, u, v, w, x, y, z"
+
+Be careful to keep the intonation equal throughout the recording and not to pronounce the end of the list as the end of a sentence. Indeed, each recorded piece can be used at any point of the generated sentence.
+
+
 ### Audio files properties
 Each audio file should be a **mono**, **32-bits wav** file, sampled at **44100 Hz**.
 
