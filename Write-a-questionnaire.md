@@ -40,3 +40,5 @@ Short title;Question;Minimum/Maximum;0/50/25
 # ...
 
 ```
+
+**For now, the program retrieves information from a scale file (e.g., `nasatlx_eng.txt`) and attempts to display all scales at one time. If you want to unpack your items on two or more screens, you must explicitly create and run the equivalent number of questionnaires.**
