@@ -1,7 +1,7 @@
 One of the most critical aspects of portability is translation. OpenMATB users should be able to use the software in their native language or, if necessary, easily create the translated version.
 
 ### Table of contents
-- Translate visuals
+- Translate visuals (coming soon)
 - Translate audio files
 
 ## How to translate the audio files ?
@@ -35,7 +35,12 @@ For the record, we recommend to use a free audio recording software like [Audaci
 Each audio file should be a **mono**, **32-bits wav** file, sampled at **44100 Hz**.
 
 ### Automatic splitting
-We developed a bit of code to handle automatic splitting of our records. You can adapt it to your own use if you have sufficient skills with python or, alternatively, we can send us your record and we'll split it for you. The use of this script is mandatory for reason of sounds consistency (e.g., the script add brown noise to every piece of audio). The python script is based on a useful linux library called [SoX](https://linux.die.net/man/1/sox). Among the many features of SoX, there is the possibility to analyze an audio record, locate silences and use them to split the record into multiple audio files.
+We developed a bit of code to handle automatic splitting of our records. You can adapt it to your own use if you have sufficient skills with python or, alternatively, you can send us your record and we'll split it for you.
+
+The use of this script is mandatory for reason of sounds consistency (e.g., the script add brown noise to every piece of audio).
+
+The python script is based on a useful linux library called [SoX](https://linux.die.net/man/1/sox).
+Among the many features of SoX, there is the possibility to analyze an audio record, locate silences and use them to split the record into multiple audio files.
 
 ```python
 #!/usr/bin/env python
