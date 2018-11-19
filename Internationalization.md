@@ -1,8 +1,18 @@
 One of the most critical aspects of portability is translation. OpenMATB users should be able to use the software in their native language or, if necessary, easily create the translated version.
 
 ### Table of contents
-- Translate visuals (coming soon)
-- Translate audio files
+- [Translate visuals](How-to-translate-visuals)
+- [Translate audio files](How-to-translate-audio-files)
+
+## How to translate visuals ?
+To translate the visual interface of the OpenMATB, one should set the variable `language` in the `config.txt` file. For instance `language=fr_FR` will enable french. The argument corresponds to the name of the translation file, in the `Translations` folder.
+
+Therefore, if you wish to implement a new language : 
+1. Copy-paste an existing translation file
+2. Rename it, using the correct language code (e.g., `fr_FR.txt`, see [here](http://quivi.sourceforge.net/languagecodes.html) for more information)
+3. Fill each line of the new file with the new target language
+4. The file must be located in the `Translations` folder
+5. Don't forget to specify the language you want to use in the `config.txt` file. The argument should correspond to the name of the file you have just created
 
 ## How to translate the audio files ?
 
