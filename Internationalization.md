@@ -1,8 +1,8 @@
 One of the most critical aspects of portability is translation. OpenMATB users should be able to use the software in their native language or, if necessary, easily create the translated version.
 
 ### Table of contents
-- [Translate visuals](how-to-translate-visuals-)
-- [Translate audio files](how-to-translate-the-audio-files-)
+- [Translate visuals](#how-to-translate-visuals-)
+- [Translate audio files](#how-to-translate-the-audio-files-)
 
 ## How to translate visuals ?
 To translate the visual interface of the OpenMATB, one should set the variable `language` in the `config.txt` file. For instance `language=fr_FR` will enable french. The argument corresponds to the name of the translation file, in the `Translations` folder.
