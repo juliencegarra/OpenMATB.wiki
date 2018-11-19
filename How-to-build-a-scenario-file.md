@@ -247,7 +247,7 @@ Each tank (a, b, c, d, e, f) admits the parameters presented in the table below.
 | taskupdatetime | Delay between task updates in milliseconds. | 1000                                                          | 
 
 ## Recommended structure of a scenario file
-When one executes a scenario file in OpenMATB, all the commands are first ordered as a function of their time of execution. As a consequence, one could overlook the order in which the scenario file is written. However, for the sake of clarity, and given the important number of commands such a scenario file could contain, we strongly recommend the organization mentionned below. This scenario example is empty. It only contains comments (#) that are structuring it. A more fully example is available [here](#example).
+When one executes a scenario file in OpenMATB, all the commands are first ordered as a function of their time of execution. As a consequence, one could overlook the order in which the scenario file is written. However, for the sake of clarity, and given the important number of commands such a scenario file could contain, we strongly recommend the organization mentionned below. This scenario example is empty. It only contains comments (#) that are structuring it. A more fully example is available below.
 
 ```
 # Scenario title
