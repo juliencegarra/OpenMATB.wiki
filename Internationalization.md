@@ -39,7 +39,7 @@ Obviously, depending on the language, you may have to adapt the linking expressi
 ### The recording
 For the record, we recommend to use a free audio recording software like [Audacity](https://audacity.fr/), and to record the entire list at one time. Do not hesitate to leave some silence between two sounds, so we can easily distinguish sounds and split your recording into multiple small files.
 
-![OpenMATB : record new audio files with Audacity](https://raw.githubusercontent.com/juliencegarra/OpenMATB/master/audacity.png)
+![OpenMATB : record new audio files with Audacity](https://user-images.githubusercontent.com/10955668/49248292-ab4b5200-f419-11e8-8cdc-ba8bd0932f23.png)
 
 For the ease of further processing (see below), please note the recording sequence or follow the default sequence if possible, so we can process the record correctly, even if we do not understand the language.
 
