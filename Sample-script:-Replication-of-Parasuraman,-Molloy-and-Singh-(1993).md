@@ -198,6 +198,7 @@
 
 
 `# 3.b. Resources management events`
+
 `# Empty`
 
 
