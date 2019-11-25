@@ -24,6 +24,8 @@
 | safezonelength         | Amplitude of cursor movements around the scale center when there are no failure.                                                                                                                                           | 3                                                             |
 | feedback               | If True, a positive feedback is displayed (fixed slider and yellow rectangle at the very bottom of the scale) for a duration corresponding to feedbackduration.                                                            | True/False                                                    |
 | feedbackduration       | Duration in milliseconds, during which positive feedback is displayed after a correct response had been given. Note that a positive feedback is also displayed when the response is given by mean of the automatic solver. | 1500                                                          |
+| feedbackcolor          | Background color of the feedback rectangle. Argument must be an RGB color string. Default is yellow.        | #ffff00  |
+| launchfeedback          | If you wish to manually trigger a feedback to a given scale, just turn this parameter to the target scale index (1, 2, 3, 4). Default is 0. After the feedback has been displayed. This value will automatically turn back to its default value.      | 0  |
 | scalestyle             | Define the general appearance of the scales (MATB-I vs MATB-II)                                                                                                                                                            | 1/2                                                           |
 
 #### Lights dictionary
