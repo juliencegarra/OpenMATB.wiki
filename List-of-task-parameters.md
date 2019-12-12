@@ -22,10 +22,6 @@
 | allowanykey            | If True, the subject can use any system monitoring key, to signal a failure. For instance, he or she could use the F2 key to signal a failure for the F4 gauge.                                                            | True/False                                                    |
 | scalesnumofboxes       | Number of boxes in the vertical scales. Must be odd to admit a middle.                                                                                                                                                     | 11                                                            |
 | safezonelength         | Amplitude of cursor movements around the scale center when there are no failure.                                                                                                                                           | 3                                                             |
-| feedback               | If True, a positive feedback is displayed (fixed slider and yellow rectangle at the very bottom of the scale) for a duration corresponding to feedbackduration.                                                            | True/False                                                    |
-| feedbackduration       | Duration in milliseconds, during which positive feedback is displayed after a correct response had been given. Note that a positive feedback is also displayed when the response is given by mean of the automatic solver. | 1500                                                          |
-| feedbackcolor          | Background color of the feedback rectangle. Argument must be an RGB color string. Default is yellow.        | #ffff00  |
-| launchfeedback          | If you wish to manually trigger a feedback to a given scale, just turn this parameter to the target scale index (1, 2, 3, 4). Default is 0. After the feedback has been displayed, this value will automatically turn back to default.      | 0  |
 | scalestyle             | Define the general appearance of the scales (MATB-I vs MATB-II)                                                                                                                                                            | 1/2                                                           |
 
 #### Lights dictionary
@@ -49,6 +45,17 @@ Each scale gauge (1, 2, 3 or 4) admits the parameters presented in the table bel
 | name          | String of characters displayed over the light button                  | F1               | F2               | F3               | F4               | 
 | failure       | Is the gauge on failure currently ? If yes, what is the target area ? | no/up/down       | no/up/down       | no/up/down       | no/up/down       | 
 | keys          | Response key associated with the scale (see online documentation)     | QtCore.Qt.Key_F1 | QtCore.Qt.Key_F2 | QtCore.Qt.Key_F3 | QtCore.Qt.Key_F4 | 
+
+#### Feedbacks dictionary
+
+Feedbacks parameters are accessed through a variable hierarchy. Each feedback type (positive or negative) admits the parameters presented in the table below. As an example, if one wishes to alter the hexadecimal color value of the negative feedback, one should call the variable as feedbacks-negative-color.
+
+| Variable name | Description                                                           | feedbacks-positive         | feedbacks-negative         | 
+|---------------|-----------------------------------------------------------------------|------------------|------------------|
+| active          | Is this type of feedback allowed ?    | True/False  | True/False | 
+| color           | Defines the color of the feedback     | #ffff00       | #ff0000  |
+| duration        | Duration in milliseconds, during which positive feedback is displayed after a correct response had been given. Note that a positive feedback is also displayed when the response is given by mean of the automatic solver.  | 1500 | 1500 |
+| trigger         | If you wish to manually trigger a feedback to a given scale, just turn this parameter to the target scale index (1, 2, 3, 4). Default is 0. After the feedback has been displayed, this value will automatically turn back to default.  |  0  |  0  |
 
 
 ### Tracking (`track`)
