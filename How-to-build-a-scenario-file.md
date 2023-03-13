@@ -116,7 +116,7 @@ When one executes a scenario file in OpenMATB, all the commands are first ordere
 
 # 1. Set tasks parameters
 # 1.a. System monitoring parameters
-# 1.b Resources management parameters
+# 1.b. Resources management parameters
 # 1.c. Tracking parameters
 # 1.d. Communications parameters
 
@@ -133,7 +133,7 @@ When one executes a scenario file in OpenMATB, all the commands are first ordere
 
 ```
 
-If you want to start a task a, say, 2 minutes, it’s important to start it at OpenMATB startup anyway, like this :
+If you want to start a task at, say, 2 minutes, it’s important to start it at OpenMATB startup anyway, like this :
 
 ```
 # Scenario title
