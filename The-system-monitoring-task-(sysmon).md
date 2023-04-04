@@ -1,14 +1,12 @@
 You should read <a href="https://github.com/juliencegarra/OpenMATB/wiki/How-to-build-a-scenario-file">how to write correctly a scenario file</a> first.
 
-## Presentation of the task
+## Presentation of the `sysmon` plugin.
 
 In the system monitoring task the participant has to monitor six different gauges (2 lights and 4 scales) that may be subject to failures. It is these failures that the participant is responsible for detecting and recovering through six corresponding response buttons.
 
-Its `alias` is `sysmon`.
-
 ![The system monitoring task](https://github.com/juliencegarra/OpenMATB/blob/master/.img/sysmon.png)
 
-## List of available parameters
+## List of `sysmon` parameters
 
 |Variable|Description|Possible values|Default|
 |:----|:----|:----|:----|
