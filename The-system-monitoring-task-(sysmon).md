@@ -20,7 +20,20 @@ Concerning the scales: in absence of more information, the side of the failure (
 
 Either at subject response or at alert timeout, a (positive or negative) feedback might appear during `feedbackduration` milliseconds. Positive and negative feedbacks only concern the scale gauges (no feedback available for lights). Scales feedbacks can be enabled/disabled with either the `feedbacks-positive-active` or `feedbacks-negative-active`. You can also change the color of each (positive or negative) feedback with `feedbacks-positive-color` and ``feedbacks-negative-color`.
 
-Please find more information and features of the plugin in the list below.
+You will find more information and features of the plugin below.
+
+## Automatic solving
+
+To enable/disable a task automation, just use the `automaticsolver` parameter, like in the following:
+
+```
+0:00:00;sysmon;
+0:00:00;sysmon;automaticsolver;True      # The task is automated as soon as it is started
+0:00:30;sysmon;automaticsolver;False     # Sysmon automation is disabled in the middle of the scenario
+0:01:00;sysmon;stop
+```
+
+If enabled, the automation will automatically detect and resolve an ongoing failure, after a delay defined with the `automaticsolverdelay` parameter. 
 
 ## List of `sysmon` parameters
 
