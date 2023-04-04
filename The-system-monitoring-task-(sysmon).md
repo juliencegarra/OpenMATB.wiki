@@ -6,6 +6,22 @@ In the system monitoring task the participant has to monitor six different gauge
 
 ![The system monitoring task](https://github.com/juliencegarra/OpenMATB/blob/master/.img/sysmon.png)
 
+## Basic operations
+When the system monitoring task is started, you can gauges failures at desired times with the failure parameter of the gauge. For instance, to trigger a failure of the second scale at `0:00:30`, you will use the following command : `0:00:30;sysmon;lights-2-failure;True`.
+
+The failure will be displayed during a delay defined by the `alerttimeout` parameter. In the meantime, subjects are allowed to signal the failure with the corresponding keyboard key, defined by the `lights-2-key` parameter. 
+
+Concerning the scales: in absence of more information, the side of the failure (up or down) will be defined at random. If you want to force a specific location for the incoming failure, use the corresponding `side` parameter. For instance : 
+
+```
+0:00:30;sysmon;lights-2-side;up          # The following failure will happen on the top side
+0:00:30;sysmon;lights-2-failure;True     # Trigger the failure
+```
+
+Either at subject response or at alert timeout, a (positive or negative) feedback might appear during `feedbackduration` milliseconds. Positive and negative feedbacks only concern the scale gauges (no feedback available for lights). Scales feedbacks can be enabled/disabled with either the `feedbacks-positive-active` or `feedbacks-negative-active`. You can also change the color of each (positive or negative) feedback with `feedbacks-positive-color` and ``feedbacks-negative-color`.
+
+Please find more information and features of the plugin in the list below.
+
 ## List of `sysmon` parameters
 
 |Variable|Description|Possible values|Default|
