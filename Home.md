@@ -6,7 +6,7 @@
 
 ## Basic OpenMATB features
 
-- <a href="https://github.com/juliencegarra/OpenMATB/wiki/The-system-monitoring-task">The system monitoring task</a>
+- <a href="https://github.com/juliencegarra/OpenMATB/wiki/The-system-monitoring-task-(sysmon)">The system monitoring task</a>
 - The tracking task
 - The communications task
 - The resources management task
