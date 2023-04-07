@@ -24,7 +24,9 @@ What is fundamental with instructions is that they must be formatted in a simple
 
 Moreover, HTML styling allows you to display images in the body of your instructions. For instance, if you want to display an image of the OpenMATB environment, along with instructions, just insert `<p><img src=openmatb.png></p>`. The `src` image must be available in the `includes/img` folder. No image resizing feature is available, so be careful to size your image by hand before using it.
 
-Finally, if you want your instructions to be displayed over multiple screens, just add the `<newpage>` tag where relevant in your instructions.
+If you want your instructions to be displayed over multiple screens, just add the `<newpage>` tag where relevant in your instructions.
+
+Note that you can also use the `maxdurationsec` parameter to define a time limit to instructions reading. Along with the `allowkeypress` parameter (set to False), you can impose instructions to be displayed for the desired time (be careful that this is not compatible with splitting one instruction into several screens).
 
 ## List of `instructions` parameters
 
