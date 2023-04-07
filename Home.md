@@ -25,6 +25,7 @@
 The present section is advanced because it might imply code modifications or basic coding skills.
 
 - How to add your own `communications` language?
+- How to add your own locale?
 - How to log additional custom values?
 
 ## Others
