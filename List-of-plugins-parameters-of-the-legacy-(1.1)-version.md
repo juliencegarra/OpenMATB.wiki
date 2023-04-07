@@ -1,5 +1,3 @@
-When you [build a scenario file](https://github.com/juliencegarra/OpenMATB/wiki/How-to-build-a-scenario-file), you must know the different parameters that are available for each plugin, and their acceptable values. Below you will find them listed.
-
 First of all, notice that all the different plugins inherit from a common class, which gives access to the following three parameters:
 
 | Variable name | Description | Values |
@@ -8,9 +6,6 @@ First of all, notice that all the different plugins inherit from a common class,
 | taskplacement          | Task location in a 3x2 canvas                                                                                                                                                                                              | topleft, topmid, topright, bottomleft, bottommid, bottomright |
 | taskupdatetime         | Delay between task updates in milliseconds.                                                                                                                                                                                | 200                                                           |
 
-
-
-**For users of version 1.1**: some parameters have either changed or disappeared since the "first" (1.1) OpenMATB version. If you want to stick to this version for replication purposes, and you lack of documentation about old parameters, you can explore parameters in each plugin file. Each plugin file (e.g., `sysmon.py`) contains a `parameters` dictionary that stores all the plugins parameters and their values. Do not hesitate to contact us is you need help.
 
 ## List of plugins
  * [System monitoring](#system-monitoring-sysmon)
@@ -23,8 +18,6 @@ First of all, notice that all the different plugins inherit from a common class,
  * [Lab streaming layer](#lab-streaming-layer-labstreaminglayer)
  * [Instructions](#instructions-instructions)
  * [Generic scales](#generic-scales-genericscales)
-
-
 
 ### System monitoring (`sysmon`)
 
