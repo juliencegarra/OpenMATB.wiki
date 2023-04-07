@@ -4,7 +4,7 @@ You should read <a href="https://github.com/juliencegarra/OpenMATB/wiki/How-to-b
 
 In the tracking task, the participant must use a joystick to compensate the drift of a cursor, so as to keep it in a defined (tolerance) squared area, whose size can vary.
 
-![The system monitoring task](https://github.com/juliencegarra/OpenMATB/blob/master/.img/track.png)
+![The tracking task](https://github.com/juliencegarra/OpenMATB/blob/master/.img/track.png)
 
 ## Basic operations
 
