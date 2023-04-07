@@ -9,7 +9,7 @@
 - <a href="https://github.com/juliencegarra/OpenMATB/wiki/The-system-monitoring-task-(sysmon)">The system monitoring task</a>
 - <a href="https://github.com/juliencegarra/OpenMATB/wiki/The-tracking-task-(track)">The tracking task</a>
 - <a href="https://github.com/juliencegarra/OpenMATB/wiki/The-communications-task-(communications)">The communications task</a>
-- The resources management task
+- <a href="https://github.com/juliencegarra/OpenMATB/wiki/The-resources-management-task-(resman)">The resources management task</a>
 - The scheduling panel
 - <a href="https://github.com/juliencegarra/OpenMATB/wiki/Present-instructions">How to present your own instructions. The `instructions` plugin.</a>
 - <a href="https://github.com/juliencegarra/OpenMATB/wiki/List-of-task-parameters">List of available parameters in the scenario files</a>
