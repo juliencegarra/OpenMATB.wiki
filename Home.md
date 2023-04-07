@@ -26,7 +26,9 @@ The present section is advanced because it might imply code modifications or bas
 - How to add your own `communications` language?
 - How to add your own locale?
 - How to log additional custom values?
+- [How to modify automatic performance computations?](https://github.com/juliencegarra/OpenMATB/wiki/How-to-modify-automatic-performance-computation%3F)
 
 ## Others
 
 - <a href="https://github.com/juliencegarra/OpenMATB/wiki/List-of-plugins-parameters-of-the-legacy-(1.1)-version">List of plugins parameters of the legacy (1.1) version</a>
+- [List of pyglet keyboard keys (pyglet doc)](https://pyglet.readthedocs.io/en/latest/modules/window_key.html#module-pyglet.window.key)
