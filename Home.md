@@ -17,7 +17,7 @@
 
 - <a href="https://github.com/juliencegarra/OpenMATB/wiki/The-performance-plugin-(performance)">How to display the ongoing performance level? The `performance` plugin.</a>
 - <a href="https://github.com/juliencegarra/OpenMATB/wiki/Write-a-questionnaire">How to build and present custom questionnaires. The `genericscales` plugin.</a>
-- How to synchronize OpenMATB with neurophysiological streams? The `labstreaminglayer` plugin.
+- [How to synchronize OpenMATB with neurophysiological streams?](https://github.com/juliencegarra/OpenMATB/wiki/How-to-synchronize-OpenMATB-with-neurophysiological-streams%3F)
 
 ## Advanced usage
 
