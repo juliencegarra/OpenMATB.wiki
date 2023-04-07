@@ -19,14 +19,14 @@
 - <a href="https://github.com/juliencegarra/OpenMATB/wiki/Write-a-questionnaire">How to build and present custom questionnaires. The `genericscales` plugin.</a>
 - [How to synchronize OpenMATB with neurophysiological streams?](https://github.com/juliencegarra/OpenMATB/wiki/How-to-synchronize-OpenMATB-with-neurophysiological-streams%3F)
 
-## Advanced usage
+## Advanced usage (coming soon)
 
 The present section is advanced because it might imply code modifications or basic coding skills.
 
 - How to add your own `communications` language?
 - How to add your own locale?
 - How to log additional custom values?
-- [How to modify automatic performance computations?](https://github.com/juliencegarra/OpenMATB/wiki/How-to-modify-automatic-performance-computation%3F)
+- How to modify automatic performance computations?
 
 ## Others
 
