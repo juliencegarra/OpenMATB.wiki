@@ -11,7 +11,7 @@
 - <a href="https://github.com/juliencegarra/OpenMATB/wiki/The-communications-task-(communications)">The communications task</a>
 - <a href="https://github.com/juliencegarra/OpenMATB/wiki/The-resources-management-task-(resman)">The resources management task</a>
 - <a href="https://github.com/juliencegarra/OpenMATB/wiki/The-scheduling-panel-(scheduling)">The scheduling panel</a>
-- <a href="https://github.com/juliencegarra/OpenMATB/wiki/Present-instructions">How to present (html) instructions. The `instructions` plugin.</a>
+- <a href="https://github.com/juliencegarra/OpenMATB/wiki/The-instructions-plugin-(instructions)">How to present (html) instructions. The `instructions` plugin.</a>
 
 ## Additional features
 
