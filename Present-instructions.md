@@ -36,6 +36,7 @@ Note that you can also use the `maxdurationsec` parameter to define a time limit
 |taskplacement|Task location in a 3x2 canvas|`topleft`, `topmid`, `topright`, `bottomleft`, `bottommid`, `bottomright`, `fullscreen`|fullscreen|
 |taskupdatetime|Delay between plugin updates (ms)|(positive integer)|15|
 |filename|Name of the instructions file to use|(string)|(empty)|
+|maxdurationsec|Maximum displaying duration (seconds)|(positive integer)|0|
 |response-text|String chain to prompt the subject to press a continuing key|(string)|'Press SPACE to continue’|
 |response-key|Keyboard key to continue|(keyboard key)|space|
 
