@@ -21,6 +21,15 @@ This marker will be available in an `OpenMATB` stream, that you can catch with a
 
 Last but not least, you have the possibility to trigger a pause at `labstreaminglayer` startup, by setting `pauseatstart` to True. It can be very useful to give you the time to add the `OpenMATB` stream to your record after it has been created: to do so, just set `pauseatstart` to True, before the plugin is started.
 
+## List `labstreaminglayer` parameters
+
+|Variable|Description|Possible values|Default|
+|:----|:----|:----|:----|
+|marker|Set this parameter with a string chain to send it through LSL|(string)|(empty)|
+|streamsession|Should the whole session log be streamed through LSL?|(boolean)|False|
+|pauseatstart|Should a pause screen be proposed at LSL start, to allow the user to add the stream in the LabRecorder?|(boolean)|False|
+
+
 ## The `parallelport` plugin
 
 ### Presentation
@@ -38,3 +47,10 @@ The usage of `parallelport` plugin is even more simple than the `labstreaminglay
 ```
 
 Depending on your setup, you might want to adjust the duration of the impulse, with the `delayms` parameter. After this delay, the parallel port will automatically turn back to its default state (0).
+
+## List of `parallelport` parameters
+
+|Variable|Description|Possible values|Default|
+|:----|:----|:----|:----|
+|trigger|Set this parameter with a 8-bit integer (1-256), to change the parallel port state|(positive integer)|0|
+|delayms|Delay (ms) before the parallel port is set back to its default value (0)|(positive integer)|5|
