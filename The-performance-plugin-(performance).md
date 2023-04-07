@@ -22,6 +22,8 @@ For the global performance to be displayed, each task performance must be comput
 
 `communications` – Each response can be considered either correct or incorrect. So communications score is here considered as the correct proportion of the four last responses. In consequence, no performance score is available until four `communications` (own) events have been triggered.
 
+**NB:** More parameters will be proposed in the next versions to allow the modification of either the number of events or the duration considered in the performance computation.
+
 ## List of `performance` parameters
 |Variable|Description|Possible values|Default|
 |:----|:----|:----|:----|
