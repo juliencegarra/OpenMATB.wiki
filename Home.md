@@ -20,6 +20,13 @@
 - <a href="https://github.com/juliencegarra/OpenMATB/wiki/Write-a-questionnaire">How to build and present custom questionnaires. The `genericscales` plugin.</a>
 - How to synchronize OpenMATB with neurophysiological streams?
 
+## Advanced usage
+
+The present section is advanced because it might imply code modifications or basic coding skills.
+
+- How to add your own `communications` language?
+- How to log additional custom values?
+
 ## Others
 
 - <a href="https://github.com/juliencegarra/OpenMATB/wiki/List-of-plugins-parameters-of-the-legacy-(1.1)-version">List of plugins parameters of the legacy (1.1) version</a>
