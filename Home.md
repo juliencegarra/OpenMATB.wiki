@@ -4,7 +4,7 @@
 * <a href="https://github.com/juliencegarra/OpenMATB/wiki/How-to-build-a-scenario-file">How to write correctly a scenario file</a>
 * <a href="https://github.com/juliencegarra/OpenMATB/wiki/The-configuration-file-(config.ini)">The configuration file (`config.ini`)</a>
 
-## Basic OpenMATB features
+## Basic features
 
 - <a href="https://github.com/juliencegarra/OpenMATB/wiki/The-system-monitoring-task-(sysmon)">The system monitoring task</a>
 - <a href="https://github.com/juliencegarra/OpenMATB/wiki/The-tracking-task-(track)">The tracking task</a>
