@@ -12,7 +12,6 @@
 - <a href="https://github.com/juliencegarra/OpenMATB/wiki/The-resources-management-task-(resman)">The resources management task</a>
 - <a href="https://github.com/juliencegarra/OpenMATB/wiki/The-scheduling-panel-(scheduling)">The scheduling panel</a>
 - <a href="https://github.com/juliencegarra/OpenMATB/wiki/Present-instructions">How to present your own instructions. The `instructions` plugin.</a>
-- <a href="https://github.com/juliencegarra/OpenMATB/wiki/List-of-task-parameters">List of available parameters in the scenario files</a>
 
 ## Additional features
 
