@@ -7,7 +7,7 @@
 ## Basic OpenMATB features
 
 - <a href="https://github.com/juliencegarra/OpenMATB/wiki/The-system-monitoring-task-(sysmon)">The system monitoring task</a>
-- The tracking task
+- <a href="https://github.com/juliencegarra/OpenMATB/wiki/The-tracking-task-(track)">The tracking task</a>
 - The communications task
 - The resources management task
 - The scheduling panel
@@ -19,3 +19,7 @@
 - How to display the ongoing performance level? The `performance` plugin.
 - <a href="https://github.com/juliencegarra/OpenMATB/wiki/Write-a-questionnaire">How to build and present custom questionnaires. The `genericscales` plugin.</a>
 - How to synchronize OpenMATB with neurophysiological streams?
+
+## Others
+
+- <a href="https://github.com/juliencegarra/OpenMATB/wiki/List-of-plugins-parameters-of-the-legacy-(1.1)-version">List of plugins parameters of the legacy (1.1) version</a>
