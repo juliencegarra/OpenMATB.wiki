@@ -18,6 +18,8 @@ OpenMATB offers the possibility to display written instructions at desired time.
 [...]
 ```
 
+Starting the `instructions` plugin will automatically `pause` and `hide` all the other (task) plugins. These task will be automatically resumed, and showed when the instructions are finished.
+
 What is fundamental with instructions is that they must be formatted in a simple HTML fashion. This allow you to use some HTML tags like `<h1>`, `<h2>`, `<p>`, `<center>`, `<em>`, `<strong>`. [Pyglet documentation on github](https://github.com/pyglet/pyglet/blob/master/pyglet/text/formats/html.py) mentions that the following attributes are fully supported : B BLOCKQUOTE BR CENTER CODE DD DIR DL EM FONT H1 H2 H3 H4 H5 H6 I IMG KBD LI MENU OL P PRE Q SAMP STRONG SUB SUP TT U UL VAR.
 
 Moreover, HTML styling allows you to display images in the body of your instructions. For instance, if you want to display an image of the OpenMATB environment, along with instructions, just insert `<p><img src=openmatb.png></p>`. The `src` image must be available in the `includes/img` folder. No image resizing feature is available, so be careful to size your image by hand before using it.
