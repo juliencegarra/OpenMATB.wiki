@@ -14,7 +14,7 @@ For now, the functioning of the performance plugin is the following: a performan
 
 For the global performance to be displayed, each task performance must be computed and normalized. Note that the following decisions are arbitrary and based on our expertise with the MATB. If you want to modify the way the various performance scores are computed, please refer to [this page](https://github.com/juliencegarra/OpenMATB/wiki/How-to-modify-automatic-performance-computation%3F).
 
-`sysmon` – Only considering hits and missed for system monitoring. Compute average of 4 last signal detection events and map it to a 0:1 scale. Hitting the four last events will lead to maximum performance. In consequence, no performance score is available until four `sysmon` events have been triggered.
+`sysmon` – Only considering hits and misses for system monitoring. Compute average of 4 last signal detection events and map it to a 0:1 scale. Hitting the four last events will lead to maximum performance. In consequence, no performance score is available until four `sysmon` events have been triggered.
 
 `track` – Time proportion spent in target for the last 5 seconds. No performance is available until 5 seconds of tracking task have elapsed.
 
