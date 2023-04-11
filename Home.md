@@ -27,6 +27,7 @@ The present section is advanced because it might imply code modifications or bas
 - How to add your own locale?
 - How to log additional custom values?
 - How to modify automatic performance computations?
+- How to use the scenario generator?
 
 ## Others
 
