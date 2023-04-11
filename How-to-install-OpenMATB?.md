@@ -1,6 +1,6 @@
 ## Requirements
 
-OpenMATB requires Python 3.9 and only depends on the following third-part libraries:
+OpenMATB requires Python 3.9 and only depends on the following third-party libraries:
 
 - [pyglet](https://github.com/pyglet/pyglet)
 - [pyparallel](https://github.com/pyserial/pyparallel)
