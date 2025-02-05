@@ -42,7 +42,7 @@ The usage of `parallelport` plugin is even more simple than the `labstreaminglay
 
 ```
 0:00:00;parallelport;start
-0:00:30;parallelport;40
+0:00:30;parallelport;trigger;40
 [...]
 ```
 
