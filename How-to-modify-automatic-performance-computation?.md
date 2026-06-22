@@ -1,1 +1,117 @@
-TODO
+You should read [the presentation of the `performance` plugin](https://github.com/juliencegarra/OpenMATB/wiki/The-performance-plugin-(performance)) first.
+
+## Why and where to modify the computation
+
+The `performance` plugin displays a single, global performance level. The values it shows are **not** measured by the plugin itself: each task records its own raw metrics, and the `performance` plugin reads those metrics and turns them into a normalized score. Both steps are arbitrary choices based on our own expertise with the MATB, and both can be changed.
+
+Two layers are involved:
+
+1. **Each task logs raw performance events** through the `log_performance(name, value)` method (defined in `plugins/abstractplugin.py`). Every call appends `value` to a list stored in the task's `self.performance[name]` dictionary, and also writes one `performance` line to the session log file.
+2. **The `performance` plugin aggregates those lists** in its `compute_next_plugin_state()` method (in `plugins/performance.py`). This is the method you will edit to change *how many* events are considered, over *which* time window, and *how* the global level is combined.
+
+```
+task plugin                         performance plugin
+-----------                         ------------------
+log_performance("cursor_in_target", 1)
+        │  appends to self.performance[...]
+        ▼
+self.performance = {                compute_next_plugin_state():
+   "cursor_in_target": [...],  ───►   reads plugin.performance[...]
+   "signal_detection": [...],         normalizes to a 0:1 score
+   ...                                stores it in self.performance_levels
+}                                     global = worst of all scores
+```
+
+## The aggregation method, step by step
+
+The relevant code lives in `Performance.compute_next_plugin_state()`. It loops over every running plugin, and for each known task it computes a score in the `[0, 1]` range, stored in `self.performance_levels[task_alias]`.
+
+### `sysmon`
+```python
+perf_list = [p for p in plugin.performance["signal_detection"] if p in ["HIT", "FA", "MISS"]]
+if len(perf_list) >= 4:
+    self.performance_levels["sysmon"] = sum([int(p == "HIT") for p in perf_list]) / 4
+```
+Only the signal-detection outcomes are considered. The average of the **4 last** events is mapped to a `0:1` scale (4 hits → `1.0`). No score exists until 4 detection events have occurred.
+
+### `track`
+```python
+frames_n = int(5000 / plugin.parameters["taskupdatetime"])
+if len(plugin.performance["cursor_in_target"]) >= frames_n:
+    self.performance_levels["track"] = sum(plugin.performance["cursor_in_target"][-frames_n:]) / frames_n
+```
+The proportion of time the cursor stayed in the target over the **last 5 seconds**. The `5000` is a millisecond window converted to a number of frames using the task's own `taskupdatetime`. No score until 5 seconds have elapsed.
+
+### `resman`
+Same logic as `track`, but averaged over **both** target tanks (`a_in_tolerance` and `b_in_tolerance`) over the last 5 seconds.
+
+### `communications`
+```python
+if len(plugin.performance["correct_radio"]) >= 4:
+    perf_radio = plugin.performance["correct_radio"][-4:]
+    perf_freq  = plugin.performance["response_deviation"][-4:]
+    all_good = [r and round(f, 1) == 0 for r, f in zip(perf_radio, perf_freq)]
+    self.performance_levels["communications"] = sum(all_good) / len(all_good)
+```
+A response counts as good only when **both** the correct radio was selected **and** the frequency deviation is zero. The score is the proportion of good responses among the **4 last** ones.
+
+### The global level
+```python
+if len(self.performance_levels) > 0:
+    self.current_level = min([p for _, p in self.performance_levels.items()]) * 100
+else:
+    self.current_level = self.parameters["levelmax"]
+```
+The global level is simply the **worst** of all task scores, scaled to `0:100`. This reflects the multitasking philosophy of the MATB: doing well requires keeping *every* task above water.
+
+## Common modifications
+
+### Change the number of events or the time window
+The "magic numbers" are the only thing you need to touch:
+
+- `sysmon` / `communications`: replace the `4` (both the `>= 4` guard and the divisor / `[-4:]` slice) with the number of recent events you want to average.
+- `track` / `resman`: replace `5000` (milliseconds) with a longer or shorter window. Keep the `int(window_ms / taskupdatetime)` conversion so it stays correct regardless of the task update rate.
+
+> **Tip:** as noted on the main performance page, future versions intend to expose these as scenario parameters. Until then they are hard-coded constants in `compute_next_plugin_state()`.
+
+### Change the global combination policy
+Replace the `min(...)` line to use another policy. For example, an unweighted average instead of the worst score:
+```python
+scores = list(self.performance_levels.values())
+self.current_level = (sum(scores) / len(scores)) * 100
+```
+Or a weighted average if some tasks matter more:
+```python
+weights = {"sysmon": 0.4, "track": 0.2, "resman": 0.2, "communications": 0.2}
+total_w = sum(weights[t] for t in self.performance_levels)
+self.current_level = sum(self.performance_levels[t] * weights[t] for t in self.performance_levels) / total_w * 100
+```
+
+### Add a new task to the computation
+Any plugin that calls `log_performance(name, value)` exposes a `self.performance[name]` list. To make a new task contribute to the global level, add an `elif p == "yourtask":` branch in the loop, read the relevant `plugin.performance[...]` list, normalize it to `[0, 1]`, and store the result in `self.performance_levels["yourtask"]`. The existing branches are the template to follow.
+
+The raw metric names currently logged by each task are:
+
+|Task|Useful `performance` keys|
+|:----|:----|
+|`sysmon`|`signal_detection` (`HIT` / `MISS` / `FA`)|
+|`track`|`cursor_in_target` (0/1 per frame)|
+|`resman`|`a_in_tolerance`, `b_in_tolerance` (0/1 per frame)|
+|`communications`|`correct_radio` (bool), `response_deviation` (float)|
+
+If your new task does not yet log anything, call `self.log_performance("my_metric", value)` from inside its own `compute_next_plugin_state()` (or wherever the event happens), exactly as the built-in tasks do.
+
+## Reminder: critical level and shadowing
+
+Once the global level is computed, the plugin applies the critical-level logic (still in `compute_next_plugin_state()`):
+
+```python
+self.under_critical = self.current_level < self.parameters["criticallevel"]
+self.displayed_color = self.parameters["defaultcolor"] if not self.under_critical else self.parameters["criticalcolor"]
+if self.under_critical and self.parameters["shadowundercritical"]:
+    self.displayed_level = self.parameters["criticallevel"]   # clamp at the threshold
+else:
+    self.displayed_level = self.current_level
+```
+
+So `criticallevel`, `criticalcolor`, `defaultcolor` and `shadowundercritical` control the *display* and are configurable from the scenario, while everything described above controls the *computation* and currently requires editing `plugins/performance.py`.
