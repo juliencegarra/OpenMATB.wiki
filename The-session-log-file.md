@@ -73,7 +73,7 @@ logtime,scenario_time,type,module,address,value
 - `scenario_time` lets you place each entry on the scenario timeline (here the session lasted ~150 s).
 - The closing `manual,,,end` row marks the clean end of the session.
 
-## Tip — filtering the file
+## Tip - filtering the file
 
 Because the format is plain CSV with a `type` column, you can load it with any spreadsheet or with pandas and filter by `type` and `module`. For example, to extract the tracking performance trace:
 
