@@ -1,5 +1,3 @@
-# Response time accuracy in the web version
-
 The web version runs in a browser, which adds delays that a lab computer running the desktop version controls
 better. This page lists where the delays come from, how other experiment libraries deal with them, what OpenMATB
 does, and how to set up a study.
