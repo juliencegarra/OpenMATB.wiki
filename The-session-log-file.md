@@ -8,7 +8,7 @@ Every time a scenario is run, OpenMATB records everything that happens into a co
 sessions/<YYYY-MM-DD>/<session_id>_<yymmdd_HHMMSS>.csv
 ```
 
-This single file contains all that is needed to understand what happened during a session and to undertake performance calculations afterwards. It is also what the **replay** feature reads back to reproduce a session.
+This single file contains all that is needed to understand what happened during a session and to undertake performance calculations afterwards. It is also what the **replay** feature reads back to reproduce a session. The replay draws the pseudorandom values of the session with its session ID: since version 1.5, it is read from the `session_id` row, so a renamed session file is replayed the same way (older files: from the file name).
 
 The file is written by the `Logger` class (`core/logger.py`).
 
@@ -33,14 +33,15 @@ The `type` column tells you how to read `address` and `value`:
 
 |`type`|Meaning|`address`|`value`|
 |:----|:----|:----|:----|
-|`input`|A participant input (keyboard or mapped joystick button).|The key/button name (e.g. `ENTER`, `F1`, `NUM_2`).|The key state: `press` / `release`.|
+|`input`|A participant input (keyboard or mapped joystick button). With `module` = `agent`, an input of the automatic solver. With `module` = `timeout`, a page of instructions or questionnaire ended by `maxdurationsec` (not a key).|The key/button name (e.g. `ENTER`, `F1`, `NUM_2`). For a `timeout`: the plugin (e.g. `instructions`).|The key state: `press` / `release`. For a `timeout`: the page number.|
 |`event`|A scenario command being executed (the lines from your scenario file).|`self` for task-level commands (start/stop/pause…), or the parameter name being set.|The command or the value being applied.|
 |`parameter`|A plugin parameter value being recorded (e.g. when a task starts or a parameter changes).|The hierarchical parameter path (e.g. `scales-1-failure`).|The parameter value.|
 |`state`|A change in a displayed widget's state (text, color, position…). This is what makes replay possible.|`"<widget>, <attribute>"` (e.g. `"task_title, text"`).|The new attribute value.|
 |`performance`|A raw performance metric logged by a task. These are the values the `performance` plugin aggregates (see [How to modify automatic performance computation](https://github.com/juliencegarra/OpenMATB/wiki/How-to-modify-automatic-performance-computation%3F)).|The metric name (e.g. `cursor_in_target`, `signal_detection`, `correct_radio`).|The metric value.|
 |`aoi`|An Area Of Interest (the on-screen bounding box of a widget), useful for eye-tracking analyses.|The widget name.|The box coordinates `(x1, y1, x2, y2)`.|
 |`seed_value` / `seed_output`|A pseudo-random seed and its resulting output, logged so a session can be reproduced deterministically.|empty|The seed, then the output.|
-|`manual`|A manual / global marker. Notably, the final `end` marker closing the session.|empty|The entry (e.g. `end`).|
+|`manual`|A manual / global marker. Notably, the final `end` marker closing the session, and `Target <radio>:<frequency>` at the end of each communications prompt (the replay ends the prompts at these times).|empty|The entry (e.g. `end`).|
+|`version`, `session_id`, `scenario_path`, `window`|Written at the start of the session: the OpenMATB version, the session ID, the scenario file, and the window size (the replay places the mouse inputs with it).|empty|The value (e.g. `1.5.1`, `12`, `1920x1080`).|
 
 ## Reading the raw metrics per task
 
@@ -52,6 +53,7 @@ The `performance` rows are where the per-task raw measures live. The most useful
 |`track`|`cursor_in_target` (0/1 per frame), `center_deviation`, `response_time`|
 |`resman`|`a_in_tolerance`, `b_in_tolerance` (0/1 per frame), `a_deviation`, `b_deviation`|
 |`communications`|`correct_radio` (bool), `response_deviation`, `response_time`, `sdt_value`|
+|`instructions`, `genericscales`|`page_timeout` (the number of a page ended by `maxdurationsec`); `genericscales` also logs `presentation_number` and one value per scale (its short title)|
 
 ## Example
 

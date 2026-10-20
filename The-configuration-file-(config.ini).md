@@ -3,8 +3,8 @@ OpenMATB comes with a simple text-based configuration file, located at the root 
 - `language`: locale to use (must be defined in the `locales` folder`), see the <a href="https://github.com/juliencegarra/OpenMATB/wiki/Internationalization">internationalization page</a>.
 - `screen_index`: if multiple screens are used, index of the screen where to display OpenMATB (default=0)
 - `font_name`: if you don't like the default font, feel free to specify a different one below. The font must be available on the system. Leave it empty to get your system default font.
-- `fullscreen`: should openMATB be displayed in fullscreen (default=True)
-- `scenario_path`: path of the scenario to run (e.g., Parasuraman_et_al_1993/high_reliability_block.txt)
+- `fullscreen`: should openMATB be displayed in fullscreen (default=True). The boolean parameters accept True/False, yes/no, on/off or 1/0; an invalid value is reported as a warning and taken as False
+- `scenario_path`: path of the scenario to run, in `includes/scenarios` (e.g., Parasuraman_et_al_1993/high_reliability_block.txt). Empty (or missing): the scenario is chosen in a selector at start
 - `display_session_number`: should the unique session ID be displayed at start? (default=True)
 - `hide_on_pause`: should the OpenMATB environment be hidden when a pause is requested? (default=False)
 - `clock_speed`: the relative speed of the main clock. Do not change its default value (1.0), unless for debug purpose.

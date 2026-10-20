@@ -1,10 +1,10 @@
-OpenMATB offers the possibility to present and record responses from a questionnaire, at any desired time. Available questionnaires can be found in the `Scales` folder.
+OpenMATB offers the possibility to present and record responses from a questionnaire, at any desired time. Available questionnaires can be found in the `includes/questionnaires` folder.
 
 ## Present a questionnaire
 To present a questionnaire during the experiment, all one has to do is adding the corresponding statement at the desired time, in the relevant scenario file. For instance, if the english version of the Nasa-TLX has to be presented after 1 minute of multitasking, one should add the following to the scenario : 
 ```
 # Scale name can be stated at any time (before it is presented)
-0:00:00;genericscales;filename;nasatlx_eng.txt
+0:00:00;genericscales;filename;nasatlx_en.txt
 0:01:00;genericscales;start
 ```
 
@@ -41,4 +41,6 @@ Short title;Question;Minimum/Maximum;0/50/25
 
 ```
 
-**For now, the program retrieves information from a scale file (e.g., `nasatlx_eng.txt`) and attempts to display all scales at one time. If you want to unpack your items on two or more screens, you must explicitly create and run the equivalent number of questionnaires.**
+A questionnaire can be split into several screens with the `<newpage>` tag, and a screen can get a title with `<h1>your title</h1>` (see `questionnaire_example_en.txt`). The answers of all the screens are logged when the questionnaire ends.
+
+As for instructions, the `maxdurationsec` parameter limits the time each screen is shown (seconds, real time, 0 by default: no limit). A screen ended this way keeps the current values of its scales, and is logged as an `input,timeout,genericscales,<page number>` row and a `page_timeout` performance, so that the analysis can tell it apart from a screen validated by the participant.

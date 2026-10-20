@@ -26,7 +26,7 @@ Moreover, HTML styling allows you to display images in the body of your instruct
 
 If you want your instructions to be displayed over multiple screens, just add the `<newpage>` tag where relevant in your instructions.
 
-Note that you can also use the `maxdurationsec` parameter to define a time limit to instructions reading. Along with the `allowkeypress` parameter (set to False), you can impose instructions to be displayed for the desired time (be careful that this is not compatible with splitting one instruction into several screens).
+Note that you can also use the `maxdurationsec` parameter to define a time limit to instructions reading: each page (screen) is shown at most this duration, in seconds (0, the default: no limit). The duration is counted in real time, without the time OpenMATB was paused. Along with the `allowkeypress` parameter (set to False), you can impose instructions to be displayed for the desired time, also when they are split into several screens. A page ended this way is logged as an `input,timeout,instructions,<page number>` row and a `page_timeout` performance, and the replay ends it at the same time.
 
 ## List of `instructions` parameters
 
@@ -36,7 +36,8 @@ Note that you can also use the `maxdurationsec` parameter to define a time limit
 |taskplacement|Task location in a 3x2 canvas|`topleft`, `topmid`, `topright`, `bottomleft`, `bottommid`, `bottomright`, `fullscreen`|fullscreen|
 |taskupdatetime|Delay between plugin updates (ms)|(positive integer)|15|
 |filename|Name of the instructions file to use|(string)|(empty)|
-|maxdurationsec|Maximum displaying duration (seconds)|(positive integer)|0|
+|maxdurationsec|Maximum displaying duration of each page (seconds, 0: no limit)|(positive integer)|0|
+|allowkeypress|Can the participant go to the next page with the response key|(boolean)|True|
 |response-text|String chain to prompt the subject to press a continuing key|(string)|'Press SPACE to continue’|
 |response-key|Keyboard key to continue|(keyboard key)|space|
 
