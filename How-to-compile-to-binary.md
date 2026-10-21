@@ -1,92 +1,47 @@
-In order to easily create Executable version of OpenMATB from source. Use the following helper (batch file) and the following python script. They will create a Zip file containing the current version. This zip file contains all necessary file to deploy OpenMATB on Windows systems.
-Cx-freeze package is necessary for a successful compilation
+OpenMATB is compiled with [Nuitka](https://nuitka.net/) into a standalone folder, which runs without any Python installation. The Windows installer and the portable version of each [release](https://github.com/juliencegarra/OpenMATB/releases/latest) are built this way by the GitHub Actions workflow `.github/workflows/build-windows.yml` (**Build and release**).
 
+## The release workflow
 
-## Helper compilation_cxfreeze.bat
+The workflow runs when a release tag is pushed (e.g. `1.5.1`), or by hand from the **Actions** tab of the repository (**Build and release** > **Run workflow**). Run by hand, it only builds the files (downloadable as artifacts of the run), unless a `release_tag` is given (e.g. `1.5.1`): the files are then added to that existing release.
+
+It builds:
+
+- the Windows version (Python 3.11, on `windows-latest`):
+  1. Nuitka compiles `main.py` into the `main.dist` folder (see the command below);
+  2. [Inno Setup](https://jrsoftware.org/isinfo.php) 6 builds the installer `OpenMATB-Setup.exe` from `main.dist`, with the script `installer/openmatb.iss`;
+  3. the portable version, `OpenMATB-Portable.zip`, is the `main.dist` folder zipped (as an `OpenMATB` folder);
+- the web packages (`python web/build.py --release release`): static site, JATOS study, SCORM and cmi5 packages (see [WEB.md](https://github.com/juliencegarra/OpenMATB/blob/master/WEB.md)).
+
+## Compile by hand under Windows
+
+Install Nuitka and the dependencies (`pylsl` and `pyparallel` are optional):
+
+```bash
+python -m pip install nuitka ordered-set
+python -m pip install -r requirements.txt
 ```
-@RD /S /q OpenMATB
-python.exe compilation_cxfreeze.py build
+
+Then, from the root of the repository:
+
+```bash
+python -m nuitka --standalone --assume-yes-for-downloads --windows-console-mode=disable --output-filename=OpenMATB.exe --include-data-dir=./includes=includes --include-data-dir=./locales=locales --include-data-file=config.ini=config.ini --include-data-file=VERSION=VERSION --include-data-file=LICENSE=LICENSE --include-data-file=README.md=README.md --remove-output main.py
 ```
 
-## Main compilation script: compilation_cxfreeze.py
+The `main.dist` folder contains `OpenMATB.exe` and all the files it needs: zip it to get a portable version. To build the installer, install [Inno Setup](https://jrsoftware.org/isinfo.php) 6 and run (with the version number of the `VERSION` file):
+
 ```
-#!/usr/bin/python
-# -*- coding: utf-8 -*-
-
-import sys, os, zipfile
-
-
-# get version number
-_version = "unknown version"
-for lineBuf in open('OpenMATB.py', 'r'):
-	s = lineBuf.replace(' ','').upper()
-	pos = s.find('VERSION="')
-
-	if pos>-1:
-	    _version = s[9:len(s)-2]
-	    break
-
-def includedirectory(rootdir, extension):
-    for subdir, dirs, files in os.walk(rootdir):
-        for file in files:
-            filepath = os.path.join(subdir, file)
-            if filepath.endswith(extension):
-                include_files.extend([(filepath, filepath)])
-#############################################################################
-
-include_files = ['config.txt', 'inpout32.dll']
-
-includes = ['PySide2', 'pygame', 'wave', 'numpy', 'numpy.core._methods', 'numpy.lib.format', 'email']
-
-excludes = ['tcl', 'Tkconstants', 'Tkinter']
-
-packages = []
-
-path = []
-
-includedirectory('Helpers', '.py')
-includedirectory('Instructions', '.txt')
-includedirectory('Plugins', '.py')
-includedirectory('Scales', '.txt')
-includedirectory('Scenarios', '.txt')
-includedirectory('Sounds', '.wav')
-includedirectory('Translations', '.txt')
-
-from cx_Freeze import setup, Executable
-
-GUI2Exe_Target_1 = Executable(
-   # what to build
-   script = "OpenMATB.py",
-   initScript = None,
-   base = 'Win32GUI',  # Hide the console
-   targetName = "OpenMATB.exe"
-   )
-setup(
-	name = "OpenMATB",
-	version = _version,
-	description = "OpenMATB",
-	author = "Julien Cegarra & Benoit Valery",
-	options = {"build_exe": {"includes": includes,
-                          "include_files": include_files,
-                          "excludes": excludes,
-                          "packages": packages,
-                          "path": path,
-                          "build_exe" : "OpenMATB"
-                          #"create_shared_zip": False,
-                          }
-            },
-
-	executables = [GUI2Exe_Target_1]
-)
-
-# CREATE A ZIP FILE
-def zipdir(path, ziph):
-	# ziph is zipfile handle
-	for root, dirs, files in os.walk(path):
-	    for file in files:
-	        ziph.write(os.path.join(root, file))
-
-zipf = zipfile.ZipFile('OpenMATB_v'+_version+'.zip', 'w', zipfile.ZIP_DEFLATED)
-zipdir('OpenMATB/', zipf)
-zipf.close() 
+"C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /DMyAppVersion=1.5.1 installer\openmatb.iss
 ```
+
+The installer is written to `installer/Output/OpenMATB-Setup-<version>.exe`.
+
+## Compile under Linux
+
+The `linux_compilation.sh` script runs the same Nuitka compilation (without the Windows options), from the `.venv` virtual environment:
+
+```bash
+source .venv/bin/activate
+python3 -m nuitka --standalone --include-data-dir="./includes"="includes" --include-data-dir="./locales"="locales" --include-data-file="config.ini"="config.ini" --include-data-file="VERSION"="VERSION" --include-data-file="LICENSE"="LICENSE" --include-data-file="README.md"="README.md" --remove-output main.py
+```
+
+(The script does not include the `VERSION` file yet: add `--include-data-file="VERSION"="VERSION"`, as above, since OpenMATB reads it at start.) The program is then `main.dist/main.bin`.
