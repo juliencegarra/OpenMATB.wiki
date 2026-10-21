@@ -44,4 +44,4 @@ source .venv/bin/activate
 python3 -m nuitka --standalone --include-data-dir="./includes"="includes" --include-data-dir="./locales"="locales" --include-data-file="config.ini"="config.ini" --include-data-file="VERSION"="VERSION" --include-data-file="LICENSE"="LICENSE" --include-data-file="README.md"="README.md" --remove-output main.py
 ```
 
-(The script does not include the `VERSION` file yet: add `--include-data-file="VERSION"="VERSION"`, as above, since OpenMATB reads it at start.) The program is then `main.dist/main.bin`.
+The `VERSION` file is needed, since OpenMATB reads it at start (before version 1.5.2, the script did not include it: add `--include-data-file="VERSION"="VERSION"`). The program is then `main.dist/main.bin`.
