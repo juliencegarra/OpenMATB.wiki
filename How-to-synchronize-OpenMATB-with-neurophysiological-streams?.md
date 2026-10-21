@@ -33,6 +33,14 @@ Last but not least, you have the possibility to trigger a pause at `labstreaming
 |pauseatstart|Should a pause screen be proposed at LSL start, to allow the user to add the stream in the LabRecorder?|(boolean)|False|
 
 
+## Eye tracking
+
+OpenMATB does not drive an eye tracker itself (the eye tracker plugins of the former versions are not available anymore). To record eye movements with a session:
+
+1. **Synchronize the clocks with LSL.** Most eye trackers can stream their gaze to Lab Streaming Layer (e.g. Tobii Pro, Pupil Labs, EyeLink with pylsl), and OpenMATB sends its `OpenMATB` stream with the `labstreaminglayer` plugin. Record both streams with the LabRecorder: they share the same clock. With `streamsession` set to True, the whole session log is in the stream; otherwise, send markers at the relevant times (e.g. `0:00:00;labstreaminglayer;marker;start`).
+2. **Relate the gaze to the tasks with the areas of interest.** At start, the session file logs the area of interest of each widget of each task (`aoi` rows: `module` is the task, `address` the widget, `value` the box `(x1, y1, x2, y2)` in pixels of the OpenMATB window, origin at the bottom left; the window size is logged in the `window` row). Set `highlight_aoi=True` in `config.ini` to see them on screen.
+
+
 ## The `parallelport` plugin
 
 ### Presentation
