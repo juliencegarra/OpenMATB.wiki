@@ -25,3 +25,4 @@ You can also decide to hide the chronometer by setting `displaychronometer`=Fals
 |displaychronometer|Should the elapsed time be displayed?|(boolean)|True|
 |reversechronometer|Should elapsed time be turned to remaining time?|(boolean)|False|
 |displayedplugins|List of plugin schedules to display|(list of task plugins alias = `sysmon`, `track`, `communications`, `resman`)|[`sysmon`, `track`, `communications`, `resman`]|
+|labels|Letters displayed above each timeline|(subset of `S`, `T`, `C`, `R`)|[`S`, `T`, `C`, `R`]|
