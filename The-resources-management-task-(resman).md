@@ -34,16 +34,18 @@ Note that default values are all acceptable (canonical) and that you should modi
 To enable/disable a task automation, just use the `automaticsolver` parameter, like in the following:
 
 ```
-0:00:00;resman;
-0:00:00;resman;automaticsolver;True      # The resman is automated as soon as it is started
-0:00:30;resman;automaticsolver;False     # Track automation is disabled in the middle of the scenario
+0:00:00;resman;start
+# The resman is automated as soon as it is started
+0:00:00;resman;automaticsolver;True
+# Resman automation is disabled in the middle of the scenario
+0:00:30;resman;automaticsolver;False
 0:01:00;resman;stop
 ```
 
 When enabled, the automation will automatically turn pumps `on` and `off` to compensate leaks in an optimal fashion. Below are the three main rules of this automation:
 
 1. Systematically activate pumps draining non-depletable tanks
-2. Activate/deactivate pump whose target tank is too low/high ("Too" means level is out of a tolerance zone around the target level (2500 +/- 150))
+2. Activate/deactivate pump whose target tank is too low/high ("Too" means level is out of a tolerance zone around the target level (target level ± 50, i.e. 2500 ± 50 by default))
 3. Balance between the two A/B tanks if sufficient level
 
 ## List of `resman` parameters
@@ -53,14 +55,18 @@ When enabled, the automation will automatically turn pumps `on` and `off` to com
 |title|Title of the task, displayed if the plugin is visible|(string)|Resources management|
 |taskplacement|Task location in a 3x2 canvas|`topleft`, `topmid`, `topright`, `bottomleft`, `bottommid`, `bottomright`, `fullscreen`|bottommid|
 |taskupdatetime|Delay between plugin updates (ms)|(positive integer)|2000|
-|automaticsolver|When True, the target frequency is automatically set by an automation|(boolean)|False|
-|displayautomationstate|If True, the current automation state (MANUAL vs AUTO ON) of the task is displayed.|(boolean)|True|
+|automaticsolver|When True, the pumps are automatically turned on and off by the automation|(boolean)|False|
+|displayautomationstate|If True, the current automation state (MANUAL vs AUTO) of the task is displayed.|(boolean)|True|
+|taskfeedback-overdue-active|If True, a colored frame blinks around the task when a response is overdue (expected for more than `taskfeedback-overdue-delayms`)|(boolean)|False|
+|taskfeedback-overdue-color|Color of the overdue frame|`WHITE`, `BLACK`, `GREEN`, `RED`, `BACKGROUND`, `LIGHTGREY`, `DARKGREY`, `GREY`, `BLUE`, `CYAN`, `YELLOW`, `WHITE_TRANSLUCENT` (in any case, e.g. GREEN or green), a hexadecimal value (`#RRGGBB` or `#RGB`) or `(R,G,B,a)` (0-255)|RED|
+|taskfeedback-overdue-delayms|Delay (ms) after which an expected response is overdue|(natural integer)|2000|
+|taskfeedback-overdue-blinkdurationms|Blink duration (ms) of the overdue frame (0: no blink)|(natural integer)|1000|
 |toleranceradius|Radius of the tolerance area (0=do not display tolerance area)|(integer)|250|
-|tolerancecolor|Color of the tolerance area when volume is inside it|`white`, `black`, `green`, `red`, `background`, `lightgrey`, `grey`, `blue`|black|
-|tolerancecoloroutside|Color of the tolerance area when volume is outside it|`white`, `black`, `green`, `red`, `background`, `lightgrey`, `grey`, `blue`|black|
-|pumpcoloroff|Color of the pump when its state is `off`|`white`, `black`, `green`, `red`, `background`, `lightgrey`, `grey`, `blue`|white|
-|pumpcoloron|Color of the pump when its state is `on`|`white`, `black`, `green`, `red`, `background`, `lightgrey`, `grey`, `blue`|green|
-|pumpcolorfailure|Color of the pump when its state is `failure`|`white`, `black`, `green`, `red`, `background`, `lightgrey`, `grey`, `blue`|red|
+|tolerancecolor|Color of the tolerance area when volume is inside it|`WHITE`, `BLACK`, `GREEN`, `RED`, `BACKGROUND`, `LIGHTGREY`, `DARKGREY`, `GREY`, `BLUE`, `CYAN`, `YELLOW`, `WHITE_TRANSLUCENT` (in any case, e.g. GREEN or green), a hexadecimal value (`#RRGGBB` or `#RGB`) or `(R,G,B,a)` (0-255)|BLACK|
+|tolerancecoloroutside|Color of the tolerance area when volume is outside it|`WHITE`, `BLACK`, `GREEN`, `RED`, `BACKGROUND`, `LIGHTGREY`, `DARKGREY`, `GREY`, `BLUE`, `CYAN`, `YELLOW`, `WHITE_TRANSLUCENT` (in any case, e.g. GREEN or green), a hexadecimal value (`#RRGGBB` or `#RGB`) or `(R,G,B,a)` (0-255)|BLACK|
+|pumpcoloroff|Color of the pump when its state is `off`|`WHITE`, `BLACK`, `GREEN`, `RED`, `BACKGROUND`, `LIGHTGREY`, `DARKGREY`, `GREY`, `BLUE`, `CYAN`, `YELLOW`, `WHITE_TRANSLUCENT` (in any case, e.g. GREEN or green), a hexadecimal value (`#RRGGBB` or `#RGB`) or `(R,G,B,a)` (0-255)|WHITE|
+|pumpcoloron|Color of the pump when its state is `on`|`WHITE`, `BLACK`, `GREEN`, `RED`, `BACKGROUND`, `LIGHTGREY`, `DARKGREY`, `GREY`, `BLUE`, `CYAN`, `YELLOW`, `WHITE_TRANSLUCENT` (in any case, e.g. GREEN or green), a hexadecimal value (`#RRGGBB` or `#RGB`) or `(R,G,B,a)` (0-255)|GREEN|
+|pumpcolorfailure|Color of the pump when its state is `failure`|`WHITE`, `BLACK`, `GREEN`, `RED`, `BACKGROUND`, `LIGHTGREY`, `DARKGREY`, `GREY`, `BLUE`, `CYAN`, `YELLOW`, `WHITE_TRANSLUCENT` (in any case, e.g. GREEN or green), a hexadecimal value (`#RRGGBB` or `#RGB`) or `(R,G,B,a)` (0-255)|RED|
 |displaystatus|Should the pump status be displayed in a specific panel?|(boolean)|True|
 |statuslocation|Placement where to display the pump status|`topleft`, `topmid`, `topright`, `bottomleft`, `bottommid`, `bottomright`, `fullscreen`|bottomright|
 |tank-a-level|Current level of this tank|(integer)|2500|
@@ -95,25 +101,25 @@ When enabled, the automation will automatically turn pumps `on` and `off` to com
 |tank-f-lossperminute|Volume lost (leak) in a minute|(positive integer)|0|
 |pump-1-flow|Pump debit per minute|(positive integer)|800|
 |pump-1-state|Current state of the pump|`on` or `off` or `failure`|off|
-|pump-1-key|Keyboard key to toggle the pump|(keyboard key)|NUM_1|
+|pump-1-key|Keyboard key to toggle the pump|(keyboard key only, not a joystick key)|NUM_1|
 |pump-2-flow|Pump debit per minute|(positive integer)|600|
 |pump-2-state|Current state of the pump|`on` or `off` or `failure`|off|
-|pump-2-key|Keyboard key to toggle the pump|(keyboard key)|NUM_2|
+|pump-2-key|Keyboard key to toggle the pump|(keyboard key only, not a joystick key)|NUM_2|
 |pump-3-flow|Pump debit per minute|(positive integer)|800|
 |pump-3-state|Current state of the pump|`on` or `off` or `failure`|off|
-|pump-3-key|Keyboard key to toggle the pump|(keyboard key)|NUM_3|
+|pump-3-key|Keyboard key to toggle the pump|(keyboard key only, not a joystick key)|NUM_3|
 |pump-4-flow|Pump debit per minute|(positive integer)|600|
 |pump-4-state|Current state of the pump|`on` or `off` or `failure`|off|
-|pump-4-key|Keyboard key to toggle the pump|(keyboard key)|NUM_4|
+|pump-4-key|Keyboard key to toggle the pump|(keyboard key only, not a joystick key)|NUM_4|
 |pump-5-flow|Pump debit per minute|(positive integer)|600|
 |pump-5-state|Current state of the pump|`on` or `off` or `failure`|off|
-|pump-5-key|Keyboard key to toggle the pump|(keyboard key)|NUM_5|
+|pump-5-key|Keyboard key to toggle the pump|(keyboard key only, not a joystick key)|NUM_5|
 |pump-6-flow|Pump debit per minute|(positive integer)|600|
 |pump-6-state|Current state of the pump|`on` or `off` or `failure`|off|
-|pump-6-key|Keyboard key to toggle the pump|(keyboard key)|NUM_6|
+|pump-6-key|Keyboard key to toggle the pump|(keyboard key only, not a joystick key)|NUM_6|
 |pump-7-flow|Pump debit per minute|(positive integer)|400|
 |pump-7-state|Current state of the pump|`on` or `off` or `failure`|off|
-|pump-7-key|Keyboard key to toggle the pump|(keyboard key)|NUM_7|
+|pump-7-key|Keyboard key to toggle the pump|(keyboard key only, not a joystick key)|NUM_7|
 |pump-8-flow|Pump debit per minute|(positive integer)|400|
 |pump-8-state|Current state of the pump|`on` or `off` or `failure`|off|
-|pump-8-key|Keyboard key to toggle the pump|(keyboard key)|NUM_8|
+|pump-8-key|Keyboard key to toggle the pump|(keyboard key only, not a joystick key)|NUM_8|
