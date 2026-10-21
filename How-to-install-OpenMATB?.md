@@ -3,11 +3,11 @@
 OpenMATB requires Python 3.10 (or above) and only depends on the following third-party libraries:
 
 - [pyglet](https://github.com/pyglet/pyglet) (version 2, pinned in `requirements.txt`; the web version uses pyglet 3)
-- [pyparallel](https://github.com/pyserial/pyparallel)
+- [pyparallel](https://github.com/pyserial/pyparallel) (optional, only for the `parallelport` plugin: it is not installed by `requirements.txt`, use `pip install pyparallel`, and on Windows also install the InpOut32 driver; the parallel port is not supported on macOS)
 - [rstr](https://github.com/leapfrogonline/rstr)
 - [pylsl](https://github.com/chkothe/pylsl)
 
-The program is compatible with Windows, Mac and Linux systems, and also runs in a web browser (see [WEB.md](https://github.com/juliencegarra/OpenMATB/blob/master/WEB.md)). To run perfectly, the software requires only a personal computer and a joystick for the tracking task.
+The program is compatible with Windows, Mac and Linux systems, and also runs in a web browser (see [WEB.md](https://github.com/juliencegarra/OpenMATB/blob/master/WEB.md)). To run perfectly, the software requires only a personal computer and a joystick for the tracking task (or the mouse, with `system;mousecontrol;True`).
 
 ## Cross-platform installation
 
