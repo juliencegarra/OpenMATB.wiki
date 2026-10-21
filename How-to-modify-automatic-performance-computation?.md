@@ -30,20 +30,23 @@ The relevant code lives in `Performance.compute_next_plugin_state()`. It loops o
 ```python
 perf_list = [p for p in plugin.performance["signal_detection"] if p in ["HIT", "FA", "MISS"]]
 if len(perf_list) >= 4:
-    self.performance_levels["sysmon"] = sum([int(p == "HIT") for p in perf_list]) / 4
+    self.performance_levels["sysmon"] = sum([int(p == "HIT") for p in perf_list[-4:]]) / 4
 ```
-Only the signal-detection outcomes are considered. The average of the **4 last** events is mapped to a `0:1` scale (4 hits → `1.0`). No score exists until 4 detection events have occurred.
+Only the signal-detection outcomes are considered. The score is the proportion of `HIT` among the **4 last** events (`HIT`, `MISS` or `FA`), on a `0:1` scale (4 hits → `1.0`). No score exists until 4 detection events have occurred.
 
 ### `track`
 ```python
 frames_n = int(5000 / plugin.parameters["taskupdatetime"])
 if len(plugin.performance["cursor_in_target"]) >= frames_n:
-    self.performance_levels["track"] = sum(plugin.performance["cursor_in_target"][-frames_n:]) / frames_n
+    # NaN values (no target defined) are left out
+    perf_list_track = [v for v in plugin.performance["cursor_in_target"][-frames_n:] if not isnan(v)]
+    if perf_list_track:
+        self.performance_levels["track"] = sum(perf_list_track) / len(perf_list_track)
 ```
-The proportion of time the cursor stayed in the target over the **last 5 seconds**. The `5000` is a millisecond window converted to a number of frames using the task's own `taskupdatetime`. No score until 5 seconds have elapsed.
+The proportion of time the cursor stayed in the target over the **last 5 seconds**. The `5000` is a millisecond window converted to a number of frames using the task's own `taskupdatetime`. No score until 5 seconds have elapsed. The `NaN` values (no target area: `targetproportion` 0) are left out.
 
 ### `resman`
-Same logic as `track`, but averaged over **both** target tanks (`a_in_tolerance` and `b_in_tolerance`) over the last 5 seconds.
+Same logic as `track`, but averaged over **both** target tanks (`a_in_tolerance` and `b_in_tolerance`) over the last 5 seconds (the mean of the two tanks). The `NaN` values (no tolerance area: `toleranceradius` 0) are left out as well.
 
 ### `communications`
 ```python
@@ -58,11 +61,12 @@ A response counts as good only when **both** the correct radio was selected **an
 ### The global level
 ```python
 if len(self.performance_levels) > 0:
-    self.current_level = min([p for _, p in self.performance_levels.items()]) * 100
+    level_min, level_max = self.parameters["levelmin"], self.parameters["levelmax"]
+    self.current_level = level_min + min(self.performance_levels.values()) * (level_max - level_min)
 else:
     self.current_level = self.parameters["levelmax"]
 ```
-The global level is simply the **worst** of all task scores, scaled to `0:100`. This reflects the multitasking philosophy of the MATB: doing well requires keeping *every* task above water.
+The global level is simply the **worst** of all task scores, scaled from `levelmin` to `levelmax` (`0:100` by default). This reflects the multitasking philosophy of the MATB: doing well requires keeping *every* task above water.
 
 ## Common modifications
 
@@ -78,13 +82,14 @@ The "magic numbers" are the only thing you need to touch:
 Replace the `min(...)` line to use another policy. For example, an unweighted average instead of the worst score:
 ```python
 scores = list(self.performance_levels.values())
-self.current_level = (sum(scores) / len(scores)) * 100
+self.current_level = level_min + (sum(scores) / len(scores)) * (level_max - level_min)
 ```
 Or a weighted average if some tasks matter more:
 ```python
 weights = {"sysmon": 0.4, "track": 0.2, "resman": 0.2, "communications": 0.2}
 total_w = sum(weights[t] for t in self.performance_levels)
-self.current_level = sum(self.performance_levels[t] * weights[t] for t in self.performance_levels) / total_w * 100
+score = sum(self.performance_levels[t] * weights[t] for t in self.performance_levels) / total_w
+self.current_level = level_min + score * (level_max - level_min)
 ```
 
 ### Add a new task to the computation
