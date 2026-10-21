@@ -4,7 +4,7 @@ You should read <a href="https://github.com/juliencegarra/OpenMATB/wiki/How-to-b
 
 In the communication task, participants have to pay attention to audio instructions about the frequencies of four radios. The participants regularly receive messages; these may (or may not) be addressed to them. These communications always give precise instructions about the frequency settings of the radios to be monitored.
 
-![The communications task](https://github.com/juliencegarra/OpenMATB/blob/master/.img/communications.png)
+![The communications task](https://github.com/juliencegarra/OpenMATB/blob/master/website/img/communications.png)
 
 ## Basic operations
 

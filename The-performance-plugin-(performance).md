@@ -2,7 +2,7 @@ You should read <a href="https://github.com/juliencegarra/OpenMATB/wiki/How-to-b
 
 ## Presentation of the `performance` plugin.
 
-<img align="right" src="https://github.com/juliencegarra/OpenMATB/blob/master/.img/performance.png">
+<img align="right" src="https://github.com/juliencegarra/OpenMATB/blob/master/website/img/performance.png">
 
 Often, it is necessary in MATB to maintain participant engagement into the task, by feed them back, with their current performance level. The `performance` intends to do it, via a simple bar.
 

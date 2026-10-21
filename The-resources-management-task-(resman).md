@@ -6,7 +6,7 @@ In this task, participants are faced with a system of pumps and tanks, two of wh
 
 Each time a pump is activated (through the corresponding numerical key), its flow (debit per minute) is indicated in the pump status panel, on the right.
 
-![The resources management task](https://github.com/juliencegarra/OpenMATB/blob/master/.img/resman.png)
+![The resources management task](https://github.com/juliencegarra/OpenMATB/blob/master/website/img/resman.png)
 
 ## Basic operations
 

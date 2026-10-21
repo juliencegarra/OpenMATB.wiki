@@ -4,7 +4,7 @@ You should read <a href="https://github.com/juliencegarra/OpenMATB/wiki/How-to-b
 
 In the system monitoring task the participant has to monitor six different gauges (2 lights and 4 scales) that may be subject to failures. It is these failures that the participant is responsible for detecting and recovering through six corresponding response buttons.
 
-![The system monitoring task](https://github.com/juliencegarra/OpenMATB/blob/master/.img/sysmon.png)
+![The system monitoring task](https://github.com/juliencegarra/OpenMATB/blob/master/website/img/sysmon.png)
 
 ## Basic operations
 When the system monitoring task is started, you can gauges failures at desired times with the failure parameter of the gauge. For instance, to trigger a failure of the second scale at `0:00:30`, you will use the following command : `0:00:30;sysmon;lights-2-failure;True`.

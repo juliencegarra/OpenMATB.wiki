@@ -4,7 +4,7 @@ You should read <a href="https://github.com/juliencegarra/OpenMATB/wiki/How-to-b
 
 The scheduling plugin is not a task itself but a time display that participants can use to visualize certain information such as the start and stop of tasks, or the start and stop of automations.
 
-![The scheduling panel](https://github.com/juliencegarra/OpenMATB/blob/master/.img/scheduling.png)
+![The scheduling panel](https://github.com/juliencegarra/OpenMATB/blob/master/website/img/scheduling.png)
 
 ## Basic operations
 
