@@ -8,19 +8,21 @@ Often, it is necessary in MATB to maintain participant engagement into the task,
 
 ## Basic operations
 
-For now, the functioning of the performance plugin is the following: a performance level is computed for each task (see below), and, as MATB intends to test multitask abilities, it displays the worse performance computed on all the task at hand. The plugin allows to display a critical level, with the `criticallevel` parameter. When the performance goes below this threshold, the bar color will turn to `criticalcolor`. By default, performance level is blocked when it passes below the critical level, but you can decide to display it anyway with the `shadowundercritical` parameter set to False.
+For now, the functioning of the performance plugin is the following: a performance level is computed for each task (see below), and, as MATB intends to test multitask abilities, it displays the worse performance computed on all the task at hand, scaled from `levelmin` to `levelmax`. The plugin allows to display a critical level, with the `criticallevel` parameter. When the performance goes below this threshold, the bar color will turn to `criticalcolor`. By default, performance level is blocked when it passes below the critical level, but you can decide to display it anyway with the `shadowundercritical` parameter set to False.
 
 ## Perfomance computation
 
 For the global performance to be displayed, each task performance must be computed and normalized. Note that the following decisions are arbitrary and based on our expertise with the MATB. If you want to modify the way the various performance scores are computed, please refer to [this page](https://github.com/juliencegarra/OpenMATB/wiki/How-to-modify-automatic-performance-computation%3F).
 
-`sysmon` – Only considering hits and misses for system monitoring. Compute average of 4 last signal detection events and map it to a 0:1 scale. Hitting the four last events will lead to maximum performance. In consequence, no performance score is available until four `sysmon` events have been triggered.
+`sysmon` – The proportion of HIT among the 4 last signal detection events (HIT, MISS or FA), on a 0:1 scale. Hitting the four last events will lead to maximum performance. In consequence, no performance score is available until four `sysmon` signal detection events have occurred.
 
 `track` – Time proportion spent in target for the last 5 seconds. No performance is available until 5 seconds of tracking task have elapsed.
 
-`resman` – Time proportion spent in target for the last 5 seconds. No performance is available until 5 seconds of tracking task have elapsed.
+`resman` – For each target tank (A and B), the time proportion spent in its tolerance area for the last 5 seconds; the score is the mean of the two tanks. No performance is available until 5 seconds of the resources management task have elapsed. Without a tolerance area (`toleranceradius` 0), the `resman` is left out of the computation.
 
 `communications` – Each response can be considered either correct or incorrect. So communications score is here considered as the correct proportion of the four last responses. In consequence, no performance score is available until four `communications` (own) events have been triggered.
+
+The global level is the worst of these scores (0 to 1), scaled to the bar: `levelmin + worst score × (levelmax - levelmin)`.
 
 **NB:** More parameters will be proposed in the next versions to allow the modification of either the number of events or the duration considered in the performance computation.
 
@@ -35,6 +37,6 @@ For the global performance to be displayed, each task performance must be comput
 |ticknumber|Steps (visual) from levelmin to levelmax|(integer)|5|
 |criticallevel|Level below which performance is considered critical|(integer)|20|
 |shadowundercritical|Should the performance level be shadowed when under criticallevel?|(boolean)|True|
-|defaultcolor|Color of the fluctuating performance bar|`white`, `black`, `green`, `red`, `background`, `lightgrey`, `grey`, `blue`|green|
-|criticalcolor|Color of the performance bar when performance is critical|`white`, `black`, `green`, `red`, `background`, `lightgrey`, `grey`, `blue`|red|
+|defaultcolor|Color of the fluctuating performance bar|`WHITE`, `BLACK`, `GREEN`, `RED`, `BACKGROUND`, `LIGHTGREY`, `DARKGREY`, `GREY`, `BLUE`, `CYAN`, `YELLOW`, `WHITE_TRANSLUCENT` (in any case, e.g. GREEN or green), a hexadecimal value (`#RRGGBB` or `#RGB`) or `(R,G,B,a)` (0-255)|GREEN|
+|criticalcolor|Color of the performance bar when performance is critical|`WHITE`, `BLACK`, `GREEN`, `RED`, `BACKGROUND`, `LIGHTGREY`, `DARKGREY`, `GREY`, `BLUE`, `CYAN`, `YELLOW`, `WHITE_TRANSLUCENT` (in any case, e.g. GREEN or green), a hexadecimal value (`#RRGGBB` or `#RGB`) or `(R,G,B,a)` (0-255)|RED|
 
