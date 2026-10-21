@@ -1,14 +1,16 @@
 ### Table of contents
 - [Scenario syntax](#scenario-syntax)
  * [Time](#time)
- * [Object](#object)
+ * [Plugins alias](#plugins-alias)
  * [Command](#command)
 - [Recommended structure of a scenario file](#recommended-structure-of-a-scenario-file)
-- [Example](#example)
+- [Example](#example-1-minute-scenario)
 
 ## Scenario syntax
 
 Scenario files must be placed into the `includes/scenarios/` directory. The relative path of the scenario to execute at OpenMATB startup, must be indicated into the `config.ini` file (`scenario_path` parameter). A scenario can be placed into a subfolder. For instance, `scenario_path = myexperiment/scenario_1.txt`
+
+If `scenario_path` is empty, a scenario selector opens at start. A scenario can also be given on the command line: `python main.py myexperiment/scenario_1.txt` (relative to `includes/scenarios`, or an absolute path).
 
 When OpenMATB is launched, the `scenario_path` is browsed and launched. A session ID is displayed, as well as potential errors (listed in `last_scenario_errors.log`). From there, each and every experimental event will be handled through this *scenario file*, which contains a list of *commands*.
 
@@ -16,9 +18,9 @@ For instance, consider the following piece of scenario :
 
 ```
 0:00:00;sysmon;start
-0:00:10;sysmon;scale-1-side;1
-0:00:10;sysmon;scale-1-failure;True
-0:00:30;sysmon;light-2-failure;True
+0:00:10;sysmon;scales-1-side;1
+0:00:10;sysmon;scales-1-failure;True
+0:00:30;sysmon;lights-2-failure;True
 0:00:50;sysmon;stop
 ```
 
@@ -30,6 +32,8 @@ These lines correspond respectively to the following actions:
 4. Stop the system monitoring task at the 50th second
 
 Aside from the lines that are ignored (empty or beginning with a `#`), each scenario line is composed by at least three instructions that are separated by a semicolon : `time;plugins;command`.
+
+Comments must be on their own line, starting with `#`: a comment after a command becomes part of its value.
 
 
 ### Time
@@ -49,7 +53,10 @@ The plugins part states which plugin is concerned. Each plugin is associated wit
  * Instructions (`instructions`): a fullscreen plugin that is able to display various text instructions from text files (located in the `includes/instructions` directory);
  * Generic Scales (`genericscales`): a module that can display a custom questionnaire from text files (located in the `includes/questionnaires` directory);
  * Lab streaming layer (`labstreaminglayer`): a module that allows the user to stream markers, as well as the whole log information, accross the network with the LSL protocol;
- * Parallel port (`parallelport`): a module that allows the user to send markers through a physical parallel port.
+ * Parallel port (`parallelport`): a module that allows the user to send markers through a physical parallel port;
+ * Generic trigger (`generictrigger`): an invisible module whose only parameter, `state` (a string), can be set at any time, so that its values are written in the session file (e.g. to mark the phases of an experiment).
+
+Besides, the `system` pseudo-plugin sends commands to OpenMATB itself (see [System commands](#system-commands) below).
 
 ### Command
 
@@ -66,7 +73,7 @@ Actions are commands that intend to send a specific signal to a plugin. For inst
 
 Possible actions are limited in number. In general, the most used actions are `start` and `stop`. If one omits to *start* a given task, it simply won't be displayed. In the same way, each started task must be stopped.
 
-*Note 1:* Some plugins are automatically *stopped* once their are completed by the subject (`instructions`, `genericscales`).
+*Note 1:* Some plugins are automatically *stopped* once their are completed by the subject (`instructions`, `genericscales`). These blocking plugins do not need a stop, except `labstreaminglayer`, which must be stopped like the tasks.
 
 *Note 2:* When a plugin is sent an action instruction (e.g., `start`), what happens is that the software execute the corresponding method in the plugin python file. For instance, the above scenario line leads the software to execute the `pause()` method of the `resman.py` file.
 
@@ -104,7 +111,21 @@ On the other hand, we can see that some parameters do not pertain to any hierarc
 0:00:10;sysmon;alerttimeout;2000
 ```
 
-Thus, to facilitate the use of the scenario file, one should know the different parameters available for each task, as well as the values that these parameters accept. A complete dictionary of available parameters is available [here](#parameter-dictionary).
+Thus, to facilitate the use of the scenario file, one should know the different parameters available for each task, as well as the values that these parameters accept. The parameters of each plugin are listed on its page (see the [Home](https://github.com/juliencegarra/OpenMATB/wiki) page), and all of them in [parameters.csv](https://github.com/juliencegarra/OpenMATB/blob/master/parameters.csv).
+
+#### System commands
+
+The `system` pseudo-plugin is not a plugin (no start or stop): it sends commands to OpenMATB itself.
+
+```
+0:00:00;system;mousecontrol;True
+0:00:00;system;agent;default
+0:05:00;system;pause
+```
+
+- `H:MM:SS;system;pause` opens the pause dialog;
+- `H:MM:SS;system;mousecontrol;True|False` enables or disables the mouse control of the tasks (e.g. dragging the tracking cursor);
+- `H:MM:SS;system;agent;default` selects the automation agent, which acts on the tasks whose `automaticsolver` is True (`default` and `supervisory` are currently the same agent).
 
 
 ## Recommended structure of a scenario file
@@ -153,15 +174,15 @@ If you want to start a task at, say, 2 minutes, it’s important to start it at 
 
 # 3.a. System monitoring events
 # Recover the sysmon task at 0:02:00
-0:02:00:sysmon;resume
-0:02:00:sysmon;show
+0:02:00;sysmon;resume
+0:02:00;sysmon;show
 
 # 3.b. Resources management events
 […]
 
-# 4. Stop tasks
-0:00:00;sysmon;stop
-0:00:00;resman;stop
+# 4. Stop tasks (at the end of the scenario, e.g. 10 minutes)
+0:10:00;sysmon;stop
+0:10:00;resman;stop
 ```
 
 ## Example (1-minute scenario)
