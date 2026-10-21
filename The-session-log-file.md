@@ -42,6 +42,7 @@ The `type` column tells you how to read `address` and `value`:
 |`seed_value` / `seed_output`|A pseudo-random seed and its resulting output, logged so a session can be reproduced deterministically.|empty|The seed, then the output.|
 |`manual`|A manual / global marker. Notably, the final `end` marker closing the session, and `Target <radio>:<frequency>` at the end of each communications prompt (the replay ends the prompts at these times).|empty|The entry (e.g. `end`).|
 |`version`, `session_id`, `scenario_path`, `window`|Written at the start of the session: the OpenMATB version, the session ID, the scenario file, and the window size (the replay places the mouse inputs with it).|empty|The value (e.g. `1.5.1`, `12`, `1920x1080`).|
+|`dialog`, `joystick`, `screenshot`; in the browser: `visibility`, `freeze`, `lsl_offset`, `browser`, `os`, `useragent`, `timeorigin`|Other entries, written at start or on events: the end of a dialog (e.g. the pause), the joystick name, a screenshot file; in the web version, the page hidden or visible again, a freeze of the browser (ms), the offset of the LSL clock, the browser, system, user agent and time origin (Unix time of `logtime` 0).|empty|The value.|
 
 ## Reading the raw metrics per task
 
