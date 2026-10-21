@@ -1,6 +1,8 @@
 You should read <a href="https://github.com/juliencegarra/OpenMATB/wiki/How-to-build-a-scenario-file">how to write correctly a scenario file</a> first.
 
-In OpenMATB, there are two ways to synchronize your data with neurophysiological devices, corresponding to two plugins: the `labstreaminglayer` plugin, and the `parallelport` plugin.
+In OpenMATB, there are two ways to synchronize your data with neurophysiological devices, corresponding to two plugins: the `labstreaminglayer` plugin, and the `parallelport` plugin. As the tasks, these plugins must be stopped in the scenario.
+
+In the web version, these two plugins work differently: with `web_serial_trigger=True` in `config.ini`, a USB trigger box replaces the parallel port, and the LSL bridge given by `web_lsl_bridge` replaces `pylsl` (see [WEB.md](https://github.com/juliencegarra/OpenMATB/blob/master/WEB.md#psychophysiology-in-the-browser-triggers-lsl-clocks)).
 
 ## The `labstreaminglayer` plugin
 ### Presentation
@@ -15,6 +17,7 @@ The use of the `labstreaminglayer` plugin is straight. Once started (at the top 
 0:00:00;labstreaminglayer;start
 0:00:30;labstreaminglayer;marker;Block-1
 [...]
+0:10:00;labstreaminglayer;stop
 ```
 
 This marker will be available in an `OpenMATB` stream, that you can catch with a dedicated recorder. You can also decide to stream the whole session information into the `OpenMATB` outlet, with the `streamsession` parameter set to True. If so, the output stream will contain all the log information of the session (which is also available in the `sessions/` directory).
@@ -36,14 +39,17 @@ Last but not least, you have the possibility to trigger a pause at `labstreaming
 
 Parallel port is a more traditional way to send physical marker to compatible neurophysiological devices, so as to synchronize them to your experimental scenario. 
 
+The parallel port is not supported on macOS. The `pyparallel` library it needs is optional: it is not installed by `requirements.txt` (`pip install pyparallel`; on Windows, also install the InpOut32 driver).
+
 ### Basic usage
 
-The usage of `parallelport` plugin is even more simple than the `labstreaminglayer` plugin. Just start the plugin, and send `trigger` when desired. Be careful that, with parallel ports, you must send 8-bits values (1-256). So, for instance, sending the `40` values at 30 seconds would be achieved like this:
+The usage of `parallelport` plugin is even more simple than the `labstreaminglayer` plugin. Just start the plugin, and send `trigger` when desired. Be careful that, with parallel ports, you must send 8-bits values (1-255). So, for instance, sending the `40` values at 30 seconds would be achieved like this:
 
 ```
 0:00:00;parallelport;start
 0:00:30;parallelport;trigger;40
 [...]
+0:10:00;parallelport;stop
 ```
 
 Depending on your setup, you might want to adjust the duration of the impulse, with the `delayms` parameter. After this delay, the parallel port will automatically turn back to its default state (0).
@@ -52,5 +58,5 @@ Depending on your setup, you might want to adjust the duration of the impulse, w
 
 |Variable|Description|Possible values|Default|
 |:----|:----|:----|:----|
-|trigger|Set this parameter with a 8-bit integer (1-256), to change the parallel port state|(positive integer)|0|
+|trigger|Set this parameter with a 8-bit integer (1-255), to change the parallel port state|(positive integer)|0|
 |delayms|Delay (ms) before the parallel port is set back to its default value (0)|(positive integer)|5|
