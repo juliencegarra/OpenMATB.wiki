@@ -52,17 +52,11 @@
 
 `0:00:00;track;cursorcolor;#009900`
 
-`0:00:00;track;cutofffrequency;0.06`
-
-`0:00:00;track;equalproportions;False`
-
 
 
 
 `# 2. Start appropriate tasks`
 
-
-`0:00:00;pumpstatus;start`
 
 `0:00:00;resman;start`
 
@@ -116,7 +110,7 @@
 
 `0:02:58;sysmon;automaticsolver;False`
 
-`0:02:59;sysmon;lights-2-on;False`
+`0:02:58;sysmon;lights-2-on;False`
 
 
 `0:03:26;sysmon;scales-2-failure;down`
@@ -214,13 +208,8 @@
 `# 4. End tasks at 10 minutes`
 
 
-`0:10:00;pumpstatus;stop`
-
 `0:10:00;resman;stop`
 
 `0:10:00;track;stop`
 
 `0:10:00;sysmon;stop`
-
-
-`0:10:01;end`
