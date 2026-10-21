@@ -7,5 +7,7 @@ OpenMATB comes with a simple text-based configuration file, located at the root 
 - `scenario_path`: path of the scenario to run, in `includes/scenarios` (e.g., Parasuraman_et_al_1993/high_reliability_block.txt). Empty (or missing): the scenario is chosen in a selector at start
 - `display_session_number`: should the unique session ID be displayed at start? (default=True)
 - `hide_on_pause`: should the OpenMATB environment be hidden when a pause is requested? (default=False)
-- `clock_speed`: the relative speed of the main clock. Do not change its default value (1.0), unless for debug purpose.
 - `highlight_aoi`: if True, OpenMATB will display a red frame around each widget, as well as its name. Can be useful for debug purpose.
+- `top_bounds` / `bottom_bounds`: proportions of the window width where the top (respectively bottom) row is split into the three task areas (defaults `[0.35, 0.85]` / `[0.30, 0.85]`). Modify them only if you need to change the plugins from their default location.
+
+The following keys only concern the web version (see [WEB.md](https://github.com/juliencegarra/OpenMATB/blob/master/WEB.md)): `web_browser_check`, `web_session_output`, `web_datapipe_experiment`, `web_webdav_url`, `web_serial_trigger`, `web_serial_baudrate` and `web_lsl_bridge`.
