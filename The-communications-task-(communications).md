@@ -23,9 +23,11 @@ When relevant (response or timeout), a feedback can be displayed if needed (see 
 To enable/disable a task automation, just use the `automaticsolver` parameter, like in the following:
 
 ```
-0:00:00;communications;
-0:00:00;communications;automaticsolver;True      # The communications is automated as soon as it is started
-0:00:30;communications;automaticsolver;False     # Track automation is disabled in the middle of the scenario
+0:00:00;communications;start
+# The communications is automated as soon as it is started
+0:00:00;communications;automaticsolver;True
+# Communications automation is disabled in the middle of the scenario
+0:00:30;communications;automaticsolver;False
 0:01:00;communications;stop
 ```
 
@@ -39,7 +41,11 @@ When enabled, the automation will react to `own` auditory prompt by selecting, t
 |taskplacement|Task location in a 3x2 canvas|`topleft`, `topmid`, `topright`, `bottomleft`, `bottommid`, `bottomright`, `fullscreen`|bottomleft|
 |taskupdatetime|Delay between plugin updates (ms)|(positive integer)|80|
 |automaticsolver|When True, the target frequency is automatically set by an automation|(boolean)|False|
-|displayautomationstate|If True, the current automation state (MANUAL vs AUTO ON) of the task is displayed.|(boolean)|True|
+|displayautomationstate|If True, the current automation state (MANUAL vs AUTO) of the task is displayed.|(boolean)|True|
+|taskfeedback-overdue-active|If True, a colored frame blinks around the task when a response is overdue (expected for more than `taskfeedback-overdue-delayms`)|(boolean)|False|
+|taskfeedback-overdue-color|Color of the overdue frame|`WHITE`, `BLACK`, `GREEN`, `RED`, `BACKGROUND`, `LIGHTGREY`, `DARKGREY`, `GREY`, `BLUE`, `CYAN`, `YELLOW`, `WHITE_TRANSLUCENT` (in any case, e.g. GREEN or green), a hexadecimal value (`#RRGGBB` or `#RGB`) or `(R,G,B,a)` (0-255)|RED|
+|taskfeedback-overdue-delayms|Delay (ms) after which an expected response is overdue|(natural integer)|2000|
+|taskfeedback-overdue-blinkdurationms|Blink duration (ms) of the overdue frame (0: no blink)|(natural integer)|1000|
 |callsignregex|Regular expression pattern for callsign generation|(regular expression)|[A-Z][A-Z][A-Z]\d\d\d|
 |owncallsign|Callsign of the subject. If empty, automatically generated according to callsignregex|(string)|(empty)|
 |othercallsignnumber|Number of irrelevant distracting callsigns|(positive integer)|5|
@@ -48,13 +54,18 @@ When enabled, the automation will react to `own` auditory prompt by selecting, t
 |airbandmaxMhz|Maximum radio frequency, in Mhz|(positive float)|137.0|
 |airbandminvariationMhz|Minimum frequency variation of the target radio|(positive integer)|5|
 |airbandmaxvariationMhz|Maximum frequency variation of the target radio|(positive integer)|6|
-|voiceidiom|Voice idiom. The corresponding folder must be present in the Sound directory|`english` or `french`|french|
-|voicegender|Voice gender. The corresponding folder must be present in the selected idiom directory|`male` or `female`|female|
+|voiceidiom|Voice idiom. The corresponding folder must be present in the Sound directory|`english` or `french`|english|
+|voicegender|Voice gender. The corresponding folder must be present in the selected idiom directory (`includes/sounds/english` has only `male`; `female` exists only for `french`)|`male` or `female`|male|
 |radioprompt|Use it to trigger either a target (own) or a distractor (other) prompt [own or other]. Initially empty. Will be emptied at the end of the prompt|`own` or `other`|(empty)|
-|promptlist|List of radio labels, in their order of appearance. Each corresponding file must be available in the sound folder. This list is used both for target and distractors radio lists.|(list of string)|[NAV1, NAV2, COM1, COM2]|
+|promptlist|List of radio labels, in their order of appearance. Each corresponding file must be available in the sound folder. This list is used both for target and distractors radio lists.|Subset of `NAV_1`, `NAV_2`, `COM_1`, `COM_2` (comma-separated)|[NAV_1, NAV_2, COM_1, COM_2]|
 |maxresponsedelay|Maximum response delay (ms)|(positive integer)|20000|
 |feedbackduration|Duration (ms) of the feedbacks when enabled|(positive integer)|1500|
 |feedbacks-positive-active|Is the positive feedback (correct response) enabled?|(boolean)|False|
-|feedbacks-positive-color|Color of the positive feedback if enabled|`white`, `black`, `green`, `red`, `background`, `lightgrey`, `grey`, `blue`|green|
+|feedbacks-positive-color|Color of the positive feedback if enabled|`WHITE`, `BLACK`, `GREEN`, `RED`, `BACKGROUND`, `LIGHTGREY`, `DARKGREY`, `GREY`, `BLUE`, `CYAN`, `YELLOW`, `WHITE_TRANSLUCENT` (in any case, e.g. GREEN or green), a hexadecimal value (`#RRGGBB` or `#RGB`) or `(R,G,B,a)` (0-255)|GREEN|
 |feedbacks-negative-active|Is the negative feedback (correct response) enabled?|(boolean)|False|
-|feedbacks-negative-color|Color of the negative feedback if enabled|`white`, `black`, `green`, `red`, `background`, `lightgrey`, `grey`, `blue`|red|
+|feedbacks-negative-color|Color of the negative feedback if enabled|`WHITE`, `BLACK`, `GREEN`, `RED`, `BACKGROUND`, `LIGHTGREY`, `DARKGREY`, `GREY`, `BLUE`, `CYAN`, `YELLOW`, `WHITE_TRANSLUCENT` (in any case, e.g. GREEN or green), a hexadecimal value (`#RRGGBB` or `#RGB`) or `(R,G,B,a)` (0-255)|RED|
+|keys-selectradioup|Key to select the radio above|(keyboard or joystick key)|UP|
+|keys-selectradiodown|Key to select the radio below|(keyboard or joystick key)|DOWN|
+|keys-tunefrequencyup|Key to increase the frequency of the selected radio|(keyboard or joystick key)|RIGHT|
+|keys-tunefrequencydown|Key to decrease the frequency of the selected radio|(keyboard or joystick key)|LEFT|
+|keys-validateresponse|Key to validate the response|(keyboard or joystick key)|ENTER|
