@@ -6,8 +6,10 @@ OpenMATB offers the possibility to display written instructions at desired time.
 
 ```
 # Starting instruction
-0:00:00;instructions;filename;myinstructions.txt  # It is define *before* plugin start
-0:00:00;instructions;start                        # So the plugin knows what to display when started
+# It is defined *before* plugin start
+0:00:00;instructions;filename;myinstructions.txt
+# So the plugin knows what to display when started
+0:00:00;instructions;start
 
 0:00:00;sysmon;start
 0:00:00;track;start
@@ -17,6 +19,8 @@ OpenMATB offers the possibility to display written instructions at desired time.
 
 [...]
 ```
+
+The instructions bundled with OpenMATB are in subfolders of `includes/instructions` (e.g. `default_en/full.txt`, `default_fr/sysmon.txt`): the filename may include its subfolder, e.g. `0:00:00;instructions;filename;default_en/full.txt`.
 
 Starting the `instructions` plugin will automatically `pause` and `hide` all the other (task) plugins. These task will be automatically resumed, and showed when the instructions are finished.
 
@@ -32,13 +36,13 @@ Note that you can also use the `maxdurationsec` parameter to define a time limit
 
 |Variable|Description|Possible values|Default|
 |:----|:----|:----|:----|
-|title|Title of the task, displayed if the plugin is visible|(string)|Instructions|
+|title|Title of the plugin (not displayed: the title of a blocking plugin is not displayed)|(string)|(empty)|
 |taskplacement|Task location in a 3x2 canvas|`topleft`, `topmid`, `topright`, `bottomleft`, `bottommid`, `bottomright`, `fullscreen`|fullscreen|
 |taskupdatetime|Delay between plugin updates (ms)|(positive integer)|15|
-|filename|Name of the instructions file to use|(string)|(empty)|
+|filename|Name of the instructions file to use, in `includes/instructions` (may include a subfolder, e.g. `default_en/full.txt`)|(string)|(empty)|
 |maxdurationsec|Maximum displaying duration of each page (seconds, 0: no limit)|(positive integer)|0|
 |allowkeypress|Can the participant go to the next page with the response key|(boolean)|True|
 |response-text|String chain to prompt the subject to press a continuing key|(string)|'Press SPACE to continue’|
-|response-key|Keyboard key to continue|(keyboard key)|space|
+|response-key|Keyboard key to continue|(keyboard key: pyglet key name, uppercase, e.g. `SPACE`, `RETURN`)|SPACE|
 
 
