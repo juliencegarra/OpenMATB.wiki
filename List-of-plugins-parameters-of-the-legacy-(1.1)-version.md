@@ -1,3 +1,5 @@
+**Legacy:** this page documents OpenMATB 1.1. For the current version, see the task pages from [Home](https://github.com/juliencegarra/OpenMATB/wiki).
+
 First of all, notice that all the different plugins inherit from a common class, which gives access to the following three parameters:
 
 | Variable name | Description | Values |
