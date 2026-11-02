@@ -57,7 +57,7 @@ The participant selects a scale with the `UP` and `DOWN` arrow keys, sets its va
 |maxdurationsec|Maximum displaying duration of each screen (seconds, 0: no limit)|(natural integer)|0|
 |allowkeypress|Are the keys enabled (the arrow keys and the response key)? With False, the scales can only be set with the mouse, and only `maxdurationsec` ends a screen|(boolean)|True|
 |response-text|String chain to prompt the subject to press the validation key|(string)|Press SPACE to validate|
-|response-key|Keyboard key to validate|(keyboard key: pyglet key name, uppercase, e.g. `SPACE`, `RETURN`)|SPACE|
+|response-key|Keyboard key to validate|(keyboard key: pyglet key name, uppercase, e.g. `SPACE`, `ENTER`)|SPACE|
 |showvalue|Should the current value of each scale be displayed next to it?|(boolean)|False|
 
 As for the `instructions` plugin, starting `genericscales` pauses and hides the task plugins, which are resumed and shown when the questionnaire ends, and the plugin stops by itself.
