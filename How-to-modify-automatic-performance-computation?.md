@@ -50,13 +50,19 @@ Same logic as `track`, but averaged over **both** target tanks (`a_in_tolerance`
 
 ### `communications`
 ```python
-if len(plugin.performance["correct_radio"]) >= 4:
-    perf_radio = plugin.performance["correct_radio"][-4:]
-    perf_freq  = plugin.performance["response_deviation"][-4:]
-    all_good = [r and round(f, 1) == 0 for r, f in zip(perf_radio, perf_freq)]
+# The last 4 prompts, not answers: a prompt answered wrong then corrected is one good prompt.
+# An answer without target (FA, no prompt_number) counts as a bad prompt of its own
+numbers = plugin.performance.get("prompt_number", [])
+prompts_good = dict()
+for n, (r, f) in enumerate(zip(plugin.performance["correct_radio"], plugin.performance["response_deviation"])):
+    number = numbers[n] if n < len(numbers) else None
+    key = number if isinstance(number, int) else ("answer", n)
+    prompts_good[key] = prompts_good.get(key, False) or bool(r and round(f, 1) == 0)
+if len(prompts_good) >= 4:
+    all_good = list(prompts_good.values())[-4:]
     self.performance_levels["communications"] = sum(all_good) / len(all_good)
 ```
-A response counts as good only when **both** the correct radio was selected **and** the frequency deviation is zero. The score is the proportion of good responses among the **4 last** ones.
+An answer is good only when **both** the correct radio was selected **and** the frequency deviation is zero. The answers are grouped by prompt (`prompt_number`): a prompt is good when one of its answers is good, so a prompt answered wrong, then corrected, is one good prompt. A missed prompt (logged with `correct_radio` False) is a bad prompt, and an answer without any prompt (false alarm, no `prompt_number`) counts as a bad prompt of its own. The score is the proportion of good prompts among the **4 last** ones.
 
 ### The global level
 ```python
@@ -73,10 +79,11 @@ The global level is simply the **worst** of all task scores, scaled from `levelm
 ### Change the number of events or the time window
 The "magic numbers" are the only thing you need to touch:
 
-- `sysmon` / `communications`: replace the `4` (both the `>= 4` guard and the divisor / `[-4:]` slice) with the number of recent events you want to average.
+- `sysmon`: replace the `4` (the `>= 4` guard, the `[-4:]` slice and the divisor) with the number of recent events you want to average.
+- `communications`: replace the `4` (the `>= 4` guard and the `[-4:]` slice) with the number of recent prompts you want to average.
 - `track` / `resman`: replace `5000` (milliseconds) with a longer or shorter window. Keep the `int(window_ms / taskupdatetime)` conversion so it stays correct regardless of the task update rate.
 
-> **Tip:** as noted on the main performance page, future versions intend to expose these as scenario parameters. Until then they are hard-coded constants in `compute_next_plugin_state()`.
+> **Tip:** these numbers are not scenario parameters: they are hard-coded constants in `compute_next_plugin_state()`.
 
 ### Change the global combination policy
 Replace the `min(...)` line to use another policy. For example, an unweighted average instead of the worst score:
@@ -102,7 +109,7 @@ The raw metric names currently logged by each task are:
 |`sysmon`|`signal_detection` (`HIT` / `MISS` / `FA`)|
 |`track`|`cursor_in_target` (0/1 per frame)|
 |`resman`|`a_in_tolerance`, `b_in_tolerance` (0/1 per frame)|
-|`communications`|`correct_radio` (bool), `response_deviation` (float)|
+|`communications`|`correct_radio` (bool), `response_deviation` (float), `prompt_number` (the prompt an answer belongs to)|
 
 If your new task does not yet log anything, call `self.log_performance("my_metric", value)` from inside its own `compute_next_plugin_state()` (or wherever the event happens), exactly as the built-in tasks do.
 
