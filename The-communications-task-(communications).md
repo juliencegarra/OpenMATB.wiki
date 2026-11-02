@@ -14,7 +14,7 @@ An `own` prompt will generate and display a *relevant* auditory prompt, i.e., th
 
 If you want to force a particular value for the various callsigns (`own` or `other`), you can set it manually via the `owncallsign` and `othercallsign` parameters. Be careful that the `othercallsign` parameter contain the correct number of callsigns, as defined by `othercallsignnumber`.
 
-When prompted, the participant must switch to and tune the correct radio, using left, right, up & down arrow keys. Once done, he or she must hit the `Return` key to confirm the response. The delay left to react can be tuned via the `maxresponsedelay` (ms) parameter.
+When prompted, the participant must switch to and tune the correct radio, using left, right, up & down arrow keys. Once done, he or she must hit the `ENTER` key to confirm the response. The delay left to react can be tuned via the `maxresponsedelay` (ms) parameter.
 
 When relevant (response or timeout), a feedback can be displayed if needed (see the feedback parameters in the table below).
 
@@ -31,7 +31,7 @@ To enable/disable a task automation, just use the `automaticsolver` parameter, l
 0:01:00;communications;stop
 ```
 
-When enabled, the automation will react to `own` auditory prompt by selecting, tuning and confirming  its response (emulate a `Return` press).
+When enabled, the automation will react to `own` auditory prompt by selecting, tuning and confirming  its response (emulate an `ENTER` press).
 
 ## List of `communications` parameters
 
