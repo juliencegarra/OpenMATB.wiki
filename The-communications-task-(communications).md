@@ -43,7 +43,7 @@ When enabled, the automation will react to `own` auditory prompt by selecting, t
 |automaticsolver|When True, the target frequency is automatically set by an automation|(boolean)|False|
 |displayautomationstate|If True, the current automation state (MANUAL vs AUTO) of the task is displayed.|(boolean)|True|
 |taskfeedback-overdue-active|If True, a colored frame blinks around the task when a response is overdue (expected for more than `taskfeedback-overdue-delayms`)|(boolean)|False|
-|taskfeedback-overdue-color|Color of the overdue frame|`WHITE`, `BLACK`, `GREEN`, `RED`, `BACKGROUND`, `LIGHTGREY`, `DARKGREY`, `GREY`, `BLUE`, `CYAN`, `YELLOW`, `WHITE_TRANSLUCENT` (in any case, e.g. GREEN or green), a hexadecimal value (`#RRGGBB` or `#RGB`) or `(R,G,B,a)` (0-255)|RED|
+|taskfeedback-overdue-color|Color of the overdue frame|(color, see below)|RED|
 |taskfeedback-overdue-delayms|Delay (ms) after which an expected response is overdue|(natural integer)|2000|
 |taskfeedback-overdue-blinkdurationms|Blink duration (ms) of the overdue frame (0: no blink)|(natural integer)|1000|
 |callsignregex|Regular expression pattern for callsign generation|(regular expression)|[A-Z][A-Z][A-Z]\d\d\d|
@@ -61,11 +61,13 @@ When enabled, the automation will react to `own` auditory prompt by selecting, t
 |maxresponsedelay|Maximum response delay (ms)|(positive integer)|20000|
 |feedbackduration|Duration (ms) of the feedbacks when enabled|(positive integer)|1500|
 |feedbacks-positive-active|Is the positive feedback (correct response) enabled?|(boolean)|False|
-|feedbacks-positive-color|Color of the positive feedback if enabled|`WHITE`, `BLACK`, `GREEN`, `RED`, `BACKGROUND`, `LIGHTGREY`, `DARKGREY`, `GREY`, `BLUE`, `CYAN`, `YELLOW`, `WHITE_TRANSLUCENT` (in any case, e.g. GREEN or green), a hexadecimal value (`#RRGGBB` or `#RGB`) or `(R,G,B,a)` (0-255)|GREEN|
-|feedbacks-negative-active|Is the negative feedback (correct response) enabled?|(boolean)|False|
-|feedbacks-negative-color|Color of the negative feedback if enabled|`WHITE`, `BLACK`, `GREEN`, `RED`, `BACKGROUND`, `LIGHTGREY`, `DARKGREY`, `GREY`, `BLUE`, `CYAN`, `YELLOW`, `WHITE_TRANSLUCENT` (in any case, e.g. GREEN or green), a hexadecimal value (`#RRGGBB` or `#RGB`) or `(R,G,B,a)` (0-255)|RED|
+|feedbacks-positive-color|Color of the positive feedback if enabled|(color, see below)|GREEN|
+|feedbacks-negative-active|Is the negative feedback (wrong response or missed prompt) enabled?|(boolean)|False|
+|feedbacks-negative-color|Color of the negative feedback if enabled|(color, see below)|RED|
 |keys-selectradioup|Key to select the radio above|(keyboard or joystick key)|UP|
 |keys-selectradiodown|Key to select the radio below|(keyboard or joystick key)|DOWN|
 |keys-tunefrequencyup|Key to increase the frequency of the selected radio|(keyboard or joystick key)|RIGHT|
 |keys-tunefrequencydown|Key to decrease the frequency of the selected radio|(keyboard or joystick key)|LEFT|
 |keys-validateresponse|Key to validate the response|(keyboard or joystick key)|ENTER|
+
+(color): one of the color names `WHITE`, `BLACK`, `GREEN`, `RED`, `BACKGROUND`, `LIGHTGREY`, `DARKGREY`, `GREY`, `BLUE`, `CYAN`, `YELLOW`, `WHITE_TRANSLUCENT` (in any case, e.g. GREEN or green), a hexadecimal value (`#RRGGBB` or `#RGB`) or `(R,G,B,a)` (0-255).
