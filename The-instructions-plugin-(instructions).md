@@ -20,7 +20,7 @@ OpenMATB offers the possibility to display written instructions at desired time.
 [...]
 ```
 
-The instructions bundled with OpenMATB are in subfolders of `includes/instructions` (e.g. `default_en/full.txt`, `default_fr/sysmon.txt`): the filename may include its subfolder, e.g. `0:00:00;instructions;filename;default_en/full.txt`.
+The instructions bundled with OpenMATB are `includes/instructions/instructions_example_en.txt` and the files of three subfolders: `guided_tour_en/` and `guided_tour_fr/` (the guided tour of the tasks: `welcome_screen.txt`, `full.txt`, `sysmon.txt`, `track.txt`, `communications.txt`, `resman.txt`, `scheduling.txt`) and `tasks_en/` (a training session: `welcome_training.txt`, `all_tasks.txt`, one file per task, `rest_baseline.txt`, `end_training.txt`). The filename may include its subfolder, e.g. `0:00:00;instructions;filename;guided_tour_en/full.txt`.
 
 Starting the `instructions` plugin will automatically `pause` and `hide` all the other (task) plugins. These task will be automatically resumed, and showed when the instructions are finished.
 
@@ -39,7 +39,7 @@ Note that you can also use the `maxdurationsec` parameter to define a time limit
 |title|Title of the plugin (not displayed: the title of a blocking plugin is not displayed)|(string)|(empty)|
 |taskplacement|Task location in a 3x2 canvas|`topleft`, `topmid`, `topright`, `bottomleft`, `bottommid`, `bottomright`, `fullscreen`|fullscreen|
 |taskupdatetime|Delay between plugin updates (ms)|(positive integer)|15|
-|filename|Name of the instructions file to use, in `includes/instructions` (may include a subfolder, e.g. `default_en/full.txt`)|(string)|(empty)|
+|filename|Name of the instructions file to use, in `includes/instructions` (may include a subfolder, e.g. `guided_tour_en/full.txt`)|(string)|(empty)|
 |maxdurationsec|Maximum displaying duration of each page (seconds, 0: no limit)|(positive integer)|0|
 |allowkeypress|Can the participant go to the next page with the response key|(boolean)|True|
 |response-text|String chain to prompt the subject to press a continuing key|(string)|'Press SPACE to continue’|
