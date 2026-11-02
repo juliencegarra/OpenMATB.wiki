@@ -16,6 +16,8 @@ By default, the joystick actions are not "reversed", i.e., pushing the joystick 
 
 The cursor can also be driven with the mouse (drag it with the left button), once the mouse control is enabled in the scenario with `0:00:00;system;mousecontrol;True` (see [how to build a scenario file](https://github.com/juliencegarra/OpenMATB/wiki/How-to-build-a-scenario-file#system-commands)).
 
+See also [the joystick](https://github.com/juliencegarra/OpenMATB/wiki/The-joystick) (plugging it in, its buttons as keys).
+
 ## Automatic solving
 
 To enable/disable a task automation, just use the `automaticsolver` parameter, like in the following:
