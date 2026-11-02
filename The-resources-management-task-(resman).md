@@ -58,15 +58,15 @@ When enabled, the automation will automatically turn pumps `on` and `off` to com
 |automaticsolver|When True, the pumps are automatically turned on and off by the automation|(boolean)|False|
 |displayautomationstate|If True, the current automation state (MANUAL vs AUTO) of the task is displayed.|(boolean)|True|
 |taskfeedback-overdue-active|If True, a colored frame blinks around the task when a response is overdue (expected for more than `taskfeedback-overdue-delayms`)|(boolean)|False|
-|taskfeedback-overdue-color|Color of the overdue frame|`WHITE`, `BLACK`, `GREEN`, `RED`, `BACKGROUND`, `LIGHTGREY`, `DARKGREY`, `GREY`, `BLUE`, `CYAN`, `YELLOW`, `WHITE_TRANSLUCENT` (in any case, e.g. GREEN or green), a hexadecimal value (`#RRGGBB` or `#RGB`) or `(R,G,B,a)` (0-255)|RED|
+|taskfeedback-overdue-color|Color of the overdue frame|(color, see below)|RED|
 |taskfeedback-overdue-delayms|Delay (ms) after which an expected response is overdue|(natural integer)|2000|
 |taskfeedback-overdue-blinkdurationms|Blink duration (ms) of the overdue frame (0: no blink)|(natural integer)|1000|
 |toleranceradius|Radius of the tolerance area (0=do not display tolerance area)|(integer)|250|
-|tolerancecolor|Color of the tolerance area when volume is inside it|`WHITE`, `BLACK`, `GREEN`, `RED`, `BACKGROUND`, `LIGHTGREY`, `DARKGREY`, `GREY`, `BLUE`, `CYAN`, `YELLOW`, `WHITE_TRANSLUCENT` (in any case, e.g. GREEN or green), a hexadecimal value (`#RRGGBB` or `#RGB`) or `(R,G,B,a)` (0-255)|BLACK|
-|tolerancecoloroutside|Color of the tolerance area when volume is outside it|`WHITE`, `BLACK`, `GREEN`, `RED`, `BACKGROUND`, `LIGHTGREY`, `DARKGREY`, `GREY`, `BLUE`, `CYAN`, `YELLOW`, `WHITE_TRANSLUCENT` (in any case, e.g. GREEN or green), a hexadecimal value (`#RRGGBB` or `#RGB`) or `(R,G,B,a)` (0-255)|BLACK|
-|pumpcoloroff|Color of the pump when its state is `off`|`WHITE`, `BLACK`, `GREEN`, `RED`, `BACKGROUND`, `LIGHTGREY`, `DARKGREY`, `GREY`, `BLUE`, `CYAN`, `YELLOW`, `WHITE_TRANSLUCENT` (in any case, e.g. GREEN or green), a hexadecimal value (`#RRGGBB` or `#RGB`) or `(R,G,B,a)` (0-255)|WHITE|
-|pumpcoloron|Color of the pump when its state is `on`|`WHITE`, `BLACK`, `GREEN`, `RED`, `BACKGROUND`, `LIGHTGREY`, `DARKGREY`, `GREY`, `BLUE`, `CYAN`, `YELLOW`, `WHITE_TRANSLUCENT` (in any case, e.g. GREEN or green), a hexadecimal value (`#RRGGBB` or `#RGB`) or `(R,G,B,a)` (0-255)|GREEN|
-|pumpcolorfailure|Color of the pump when its state is `failure`|`WHITE`, `BLACK`, `GREEN`, `RED`, `BACKGROUND`, `LIGHTGREY`, `DARKGREY`, `GREY`, `BLUE`, `CYAN`, `YELLOW`, `WHITE_TRANSLUCENT` (in any case, e.g. GREEN or green), a hexadecimal value (`#RRGGBB` or `#RGB`) or `(R,G,B,a)` (0-255)|RED|
+|tolerancecolor|Color of the tolerance area when volume is inside it|(color, see below)|BLACK|
+|tolerancecoloroutside|Color of the tolerance area when volume is outside it|(color, see below)|BLACK|
+|pumpcoloroff|Color of the pump when its state is `off`|(color, see below)|WHITE|
+|pumpcoloron|Color of the pump when its state is `on`|(color, see below)|GREEN|
+|pumpcolorfailure|Color of the pump when its state is `failure`|(color, see below)|RED|
 |displaystatus|Should the pump status be displayed in a specific panel?|(boolean)|True|
 |statuslocation|Placement where to display the pump status|`topleft`, `topmid`, `topright`, `bottomleft`, `bottommid`, `bottomright`, `fullscreen`|bottomright|
 |tank-a-level|Current level of this tank|(integer)|2500|
@@ -123,3 +123,5 @@ When enabled, the automation will automatically turn pumps `on` and `off` to com
 |pump-8-flow|Pump debit per minute|(positive integer)|400|
 |pump-8-state|Current state of the pump|`on` or `off` or `failure`|off|
 |pump-8-key|Keyboard key to toggle the pump|(keyboard key only, not a joystick key)|NUM_8|
+
+(color): one of the color names `WHITE`, `BLACK`, `GREEN`, `RED`, `BACKGROUND`, `LIGHTGREY`, `DARKGREY`, `GREY`, `BLUE`, `CYAN`, `YELLOW`, `WHITE_TRANSLUCENT` (in any case, e.g. GREEN or green), a hexadecimal value (`#RRGGBB` or `#RGB`) or `(R,G,B,a)` (0-255).
