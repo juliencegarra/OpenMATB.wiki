@@ -78,6 +78,8 @@ logtime,scenario_time,type,module,address,value
 
 ## Tip - filtering the file
 
+To get tables ready for the statistics (one row per trial, per session or per second), see [export the sessions for the analysis](https://github.com/juliencegarra/OpenMATB/wiki/Export-the-sessions-for-the-analysis).
+
 Because the format is plain CSV with a `type` column, you can load it with any spreadsheet or with pandas and filter by `type` and `module`. For example, to extract the tracking performance trace:
 
 ```python
