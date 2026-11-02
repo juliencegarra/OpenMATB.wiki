@@ -43,6 +43,6 @@ Note that you can also use the `maxdurationsec` parameter to define a time limit
 |maxdurationsec|Maximum displaying duration of each page (seconds, 0: no limit)|(positive integer)|0|
 |allowkeypress|Can the participant go to the next page with the response key|(boolean)|True|
 |response-text|String chain to prompt the subject to press a continuing key|(string)|'Press SPACE to continue’|
-|response-key|Keyboard key to continue|(keyboard key: pyglet key name, uppercase, e.g. `SPACE`, `RETURN`)|SPACE|
+|response-key|Keyboard key to continue|(keyboard key: pyglet key name, uppercase, e.g. `SPACE`, `ENTER`)|SPACE|
 
 
