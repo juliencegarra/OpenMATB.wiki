@@ -1,4 +1,4 @@
-OpenMATB offers the possibility to present and record responses from a questionnaire, at any desired time. Available questionnaires can be found in the `includes/questionnaires` folder: `confiance_fr.txt`, `nasatlx_en.txt`, `nasatlx_fr.txt`, `nasatlxshort_en.txt` and `questionnaire_example_en.txt`.
+OpenMATB offers the possibility to present and record responses from a questionnaire, at any desired time. Available questionnaires can be found in the `includes/questionnaires` folder: `confiance_fr.txt`, `instantaneous_self_assessment_en.txt`, `nasatlx_en.txt`, `nasatlx_fr.txt`, `nasatlxshort_en.txt` and `questionnaire_example_en.txt`.
 
 ## Present a questionnaire
 To present a questionnaire during the experiment, all one has to do is adding the corresponding statement at the desired time, in the relevant scenario file. For instance, if the english version of the Nasa-TLX has to be presented after 1 minute of multitasking, one should add the following to the scenario : 
@@ -44,3 +44,20 @@ Short title;Question;Minimum/Maximum;0/50/25
 A questionnaire can be split into several screens with the `<newpage>` tag, and a screen can get a title with `<h1>your title</h1>` (see `questionnaire_example_en.txt`). The answers of all the screens are logged when the questionnaire ends.
 
 As for instructions, the `maxdurationsec` parameter limits the time each screen is shown (seconds, real time, 0 by default: no limit). A screen ended this way keeps the current values of its scales, and is logged as an `input,timeout,genericscales,<page number>` row and a `page_timeout` performance, so that the analysis can tell it apart from a screen validated by the participant.
+
+## Answer a questionnaire
+
+The participant selects a scale with the `UP` and `DOWN` arrow keys, sets its value with the `LEFT` and `RIGHT` arrow keys (or with the mouse), and validates the screen with the response key (`SPACE` by default).
+
+## List of `genericscales` parameters
+
+|Variable|Description|Possible values|Default|
+|:----|:----|:----|:----|
+|filename|Name of the questionnaire file to use, in `includes/questionnaires` (may include a subfolder)|(string)|(empty)|
+|maxdurationsec|Maximum displaying duration of each screen (seconds, 0: no limit)|(natural integer)|0|
+|allowkeypress|Are the keys enabled (the arrow keys and the response key)? With False, the scales can only be set with the mouse, and only `maxdurationsec` ends a screen|(boolean)|True|
+|response-text|String chain to prompt the subject to press the validation key|(string)|Press SPACE to validate|
+|response-key|Keyboard key to validate|(keyboard key: pyglet key name, uppercase, e.g. `SPACE`, `RETURN`)|SPACE|
+|showvalue|Should the current value of each scale be displayed next to it?|(boolean)|False|
+
+As for the `instructions` plugin, starting `genericscales` pauses and hides the task plugins, which are resumed and shown when the questionnaire ends, and the plugin stops by itself.
