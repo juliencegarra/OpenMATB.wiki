@@ -33,7 +33,7 @@ Hence, the only thing to do when an original voice is required is to record the 
 Obviously, depending on the language, you may have to adapt the linking expressions (e.g., "turn your"). Moreover, it could be that in your mother tongue, the basic syntax of such a phrase is really different. In that case, do not hesitate to contact us, so we can implement the relevant syntax in our audio file generator.
 
 ### The recording
-For the record, we recommend to use a free audio recording software like [Audacity](https://audacity.fr/), and to record the entire list at one time. Do not hesitate to leave some silence between two sounds, so we can easily distinguish sounds and split your recording into multiple small files.
+For the record, we recommend to use a free audio recording software like [Audacity](https://www.audacityteam.org/), and to record the entire list at one time. Do not hesitate to leave some silence between two sounds, so we can easily distinguish sounds and split your recording into multiple small files.
 
 ![OpenMATB : record new audio files with Audacity](https://user-images.githubusercontent.com/10955668/49248292-ab4b5200-f419-11e8-8cdc-ba8bd0932f23.png)
 
