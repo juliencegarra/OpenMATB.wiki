@@ -42,7 +42,7 @@ Time comes first and must be formatted as `H:mm:ss`. It corresponds to when the 
 
 ### Plugins alias
 
-The plugins part states which plugin is concerned. Each plugin is associated with an alias, which must be used into the scenario file. Some plugins are visible (tasks) and other are invisible (e.g., the `parallelport` plugin). Below is the list of the available objets, their alias, and what their are.
+The plugins part states which plugin is concerned. Each plugin is associated with an alias, which must be used into the scenario file. Some plugins are visible (tasks) and other are invisible (e.g., the `parallelport` plugin). Below is the list of the available plugins, their alias, and what they are.
 
  * System monitoring (`sysmon`): a task where the subject has to monitor six gauges and detect their potential malfunctions;
  * Tracking (`track`): a task where the subject must use a joystick to compensate for the drift of a moving reticulum;
@@ -52,9 +52,9 @@ The plugins part states which plugin is concerned. Each plugin is associated wit
  * Performance (`performance`): a display of what is the current general performance level of the subject;
  * Instructions (`instructions`): a fullscreen plugin that is able to display various text instructions from text files (located in the `includes/instructions` directory);
  * Generic Scales (`genericscales`): a module that can display a custom questionnaire from text files (located in the `includes/questionnaires` directory);
- * Lab streaming layer (`labstreaminglayer`): a module that allows the user to stream markers, as well as the whole log information, accross the network with the LSL protocol;
+ * Lab streaming layer (`labstreaminglayer`): a module that allows the user to stream markers, as well as the whole log information, across the network with the LSL protocol;
  * Parallel port (`parallelport`): a module that allows the user to send markers through a physical parallel port;
- * Generic trigger (`generictrigger`): an invisible module whose only parameter, `state` (a string), can be set at any time, so that its values are written in the session file (e.g. to mark the phases of an experiment).
+ * Generic trigger (`generictrigger`): an invisible module whose only parameter, `state` (a string), can be set at any time, so that its values are written in the session file (e.g. to mark the phases of an experiment): `0:02:00;generictrigger;state;block_2`. It needs no start or stop: each value is logged as an `event` row.
 
 Besides, the `system` pseudo-plugin sends commands to OpenMATB itself (see [System commands](#system-commands) below).
 
@@ -64,7 +64,7 @@ Once the time and the plugins have been informed, the user must specify the comm
 
 #### Actions
 
-Actions are commands that intend to send a specific signal to a plugin. For instance, if one wants to send a *pause* signal to the resources management task, at a given point in time (e.g., `0:05:30`) he/she must type the following line:
+Actions are commands that intend to send a specific signal to a plugin. For instance, if one wants to send a *pause* signal to the resources management task, at a given point in time (e.g., `0:05:30`) one must type the following line:
 
 
 ```
@@ -73,7 +73,7 @@ Actions are commands that intend to send a specific signal to a plugin. For inst
 
 Possible actions are limited in number. In general, the most used actions are `start` and `stop`. If one omits to *start* a given task, it simply won't be displayed. In the same way, each started task must be stopped.
 
-*Note 1:* Some plugins are automatically *stopped* once their are completed by the subject (`instructions`, `genericscales`). These blocking plugins do not need a stop, except `labstreaminglayer`, which must be stopped like the tasks.
+*Note 1:* Some plugins are automatically *stopped* once they are completed by the subject (`instructions`, `genericscales`). These blocking plugins do not need a stop, except `labstreaminglayer`, which must be stopped like the tasks.
 
 *Note 2:* When a plugin is sent an action instruction (e.g., `start`), what happens is that the software execute the corresponding method in the plugin python file. For instance, the above scenario line leads the software to execute the `pause()` method of the `resman.py` file.
 
@@ -84,9 +84,9 @@ Parameters are plugin states that are alterable. These are describing their inte
 ```
 0:00:10;sysmon;scales-1-failure;True
 ```
-Here, the user decided to trigger the failure of the scale 1, in the system monitoring task, at the 10th second. You should have noticed that the command is splitted into two parts (`scales-1-failure` and `True`). The first indicates the parameter to be modified, the second is the value the parameter is given. Depending on the plugin, some parameters must be accessed directly or through a hierarchical structure. For instance `scales-1-failure` stipulates that we want to modify the `failure` parameter of the `1`st element of the various `scales`.
+Here, the user decided to trigger the failure of the scale 1, in the system monitoring task, at the 10th second. You should have noticed that the command is split into two parts (`scales-1-failure` and `True`). The first indicates the parameter to be modified, the second is the value the parameter is given. Depending on the plugin, some parameters must be accessed directly or through a hierarchical structure. For instance `scales-1-failure` stipulates that we want to modify the `failure` parameter of the `1`st element of the various `scales`.
 
-This corresponds to the way parameters are organized in each task plugin. For instance, the command we just mentionned correspond to the way information is organized in the `sysmon.py` file:
+This corresponds to the way parameters are organized in each task plugin. For instance, the command we just mentioned corresponds to the way information is organized in the `sysmon.py` file:
 
 ```python
 [...]
@@ -111,7 +111,9 @@ On the other hand, we can see that some parameters do not pertain to any hierarc
 0:00:10;sysmon;alerttimeout;2000
 ```
 
-Thus, to facilitate the use of the scenario file, one should know the different parameters available for each task, as well as the values that these parameters accept. The parameters of each plugin are listed on its page (see the [Home](https://github.com/juliencegarra/OpenMATB/wiki) page), and all of them in [parameters.csv](https://github.com/juliencegarra/OpenMATB/blob/master/parameters.csv).
+The failure of a scale also has a short form, kept from the former versions: `scales-1-failure;up` (or `down`) is read as `scales-1-side;1` (or `-1`) followed by `scales-1-failure;True`.
+
+Thus, to facilitate the use of the scenario file, one should know the different parameters available for each task, as well as the values that these parameters accept. The parameters of each plugin are listed on its page (see the [Home](https://github.com/juliencegarra/OpenMATB/wiki) page). [parameters.csv](https://github.com/juliencegarra/OpenMATB/blob/master/parameters.csv) also lists them, in a single table (the plugin pages are the reference when they differ).
 
 #### System commands
 
