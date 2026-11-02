@@ -189,6 +189,8 @@ If you want to start a task at, say, 2 minutes, it’s important to start it at 
 
 ## Example (1-minute scenario)
 
+More complete examples are bundled with OpenMATB: see [the bundled scenarios](https://github.com/juliencegarra/OpenMATB/wiki/The-bundled-scenarios).
+
 ```
 # Scenario template
 # Durations are expressed in milliseconds
