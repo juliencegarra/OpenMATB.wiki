@@ -50,10 +50,10 @@ The `performance` rows are where the per-task raw measures live. The most useful
 
 |Task|`performance` keys|
 |:----|:----|
-|`sysmon`|`signal_detection` (`HIT` / `MISS` / `FA`), `response_time`|
-|`track`|`cursor_in_target` (0/1 per frame), `center_deviation`, `response_time`|
-|`resman`|`a_in_tolerance`, `b_in_tolerance` (0/1 per frame), `a_deviation`, `b_deviation`|
-|`communications`|`correct_radio` (bool), `response_deviation`, `response_time`, `sdt_value`|
+|`sysmon`|`name` (the gauge), `signal_detection` (`HIT` / `MISS` / `FA`), `response_time`, `resolved_by` (`human`; `agent` or `auto` for the automatic solver; empty for a missed failure)|
+|`track`|`cursor_in_target` (0/1 per frame), `center_deviation` (px), `center_deviation_relative` (proportion of the task area), `response_time` (back in the target)|
+|`resman`|`a_in_tolerance`, `b_in_tolerance` (0/1 per frame), `a_deviation`, `b_deviation`, `a_response_time`, `b_response_time` (back in the tolerance area)|
+|`communications`|`prompt_number` (the prompt an answer belongs to), `response_was_needed`, `target_radio`, `responded_radio`, `target_frequency`, `responded_frequency`, `correct_radio` (bool), `response_deviation`, `response_time`, `sdt_value`, `resolved_by`|
 |`instructions`, `genericscales`|`page_timeout` (the number of a page ended by `maxdurationsec`); `genericscales` also logs `presentation_number` and one value per scale (its short title)|
 
 ## Example
